@@ -1,0 +1,979 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import styles from "./AdminPortal.module.css";
+
+type AppointmentStatus =
+  | "pending_approval"
+  | "called"
+  | "confirmed"
+  | "in_treatment"
+  | "completed"
+  | "cancelled";
+
+interface AppointmentRecord {
+  _id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  preferredDate: string;
+  preferredTime?: string;
+  treatment: string;
+  specialist: string;
+  status: AppointmentStatus;
+  salesNotes?: string;
+  createdBy?: "website" | "admin";
+  createdAt: string;
+}
+
+interface InquiryRecord {
+  _id: string;
+  fullName: string;
+  phone: string;
+  email: string;
+  concern: string;
+  message?: string;
+  treatmentPage: string;
+  status: "new" | "contacted" | "closed";
+  createdAt: string;
+}
+
+interface ContactRecord {
+  _id: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  message: string;
+  status: "new" | "contacted" | "closed";
+  createdAt: string;
+}
+
+const STATUS_LABELS: Record<AppointmentStatus, string> = {
+  pending_approval: "Pending Approval",
+  called: "Called / Follow-Up",
+  confirmed: "Confirmed",
+  in_treatment: "In Treatment",
+  completed: "Completed",
+  cancelled: "Cancelled",
+};
+
+const TIME_SLOTS = [
+  "10:00 AM - 12:00 PM",
+  "12:00 PM - 02:00 PM",
+  "02:00 PM - 04:00 PM",
+  "04:00 PM - 07:00 PM",
+];
+
+const TREATMENTS = [
+  "skin-consultation",
+  "hydra-facial",
+  "chemical-peel",
+  "acne-treatment",
+  "anti-aging",
+  "skin-rejuvenation",
+  "laser-treatment",
+  "hair-transplant",
+  "other",
+];
+
+function badgeClass(status: AppointmentStatus) {
+  switch (status) {
+    case "pending_approval":
+      return styles.badgePending;
+    case "called":
+      return styles.badgeCalled;
+    case "confirmed":
+      return styles.badgeConfirmed;
+    case "in_treatment":
+      return styles.badgeTreatment;
+    case "completed":
+      return styles.badgeCompleted;
+    case "cancelled":
+      return styles.badgeCancelled;
+  }
+}
+
+function cleanWhatsappPhone(phone: string) {
+  const digits = phone.replace(/\D/g, "");
+  return digits.length === 10 ? `91${digits}` : digits;
+}
+
+export function AdminPortalClient({
+  initialAuthenticated,
+}: {
+  initialAuthenticated: boolean;
+}) {
+  const [authenticated, setAuthenticated] = useState(initialAuthenticated);
+
+  // Login + CAPTCHA state
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [captchaQuestion, setCaptchaQuestion] = useState("");
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaAnswer, setCaptchaAnswer] = useState("");
+  const [loginError, setLoginError] = useState("");
+  const [loggingIn, setLoggingIn] = useState(false);
+
+  // CRM data state
+  const [appointments, setAppointments] = useState<AppointmentRecord[]>([]);
+  const [inquiries, setInquiries] = useState<InquiryRecord[]>([]);
+  const [contacts, setContacts] = useState<ContactRecord[]>([]);
+  const [loadingCrm, setLoadingCrm] = useState(false);
+  const [crmError, setCrmError] = useState("");
+
+  // UI filters
+  const [activeTab, setActiveTab] = useState<
+    "bookings" | "inquiries" | "contacts"
+  >("bookings");
+  const [statusFilter, setStatusFilter] = useState<"all" | AppointmentStatus>(
+    "all"
+  );
+  const [searchTerm, setSearchTerm] = useState("");
+
+  // Modals
+  const [editingAppt, setEditingAppt] = useState<AppointmentRecord | null>(
+    null
+  );
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  // New booking form
+  const [newBooking, setNewBooking] = useState({
+    firstName: "",
+    lastName: "",
+    phone: "",
+    email: "",
+    preferredDate: "",
+    preferredTime: "10:00 AM - 12:00 PM",
+    treatment: "skin-consultation",
+    specialist: "dr-priya-kaushik",
+    status: "confirmed" as AppointmentStatus,
+    salesNotes: "",
+  });
+
+  const loadCaptcha = useCallback(async () => {
+    try {
+      const res = await fetch("/api/admin/captcha", { cache: "no-store" });
+      const data = await res.json();
+      setCaptchaQuestion(data.question || "");
+      setCaptchaToken(data.token || "");
+      setCaptchaAnswer("");
+    } catch {
+      setLoginError("Could not load security check.");
+    }
+  }, []);
+
+  const loadCrmData = useCallback(async () => {
+    setLoadingCrm(true);
+    setCrmError("");
+    try {
+      const res = await fetch("/api/admin/crm", { cache: "no-store" });
+      if (res.status === 401) {
+        setAuthenticated(false);
+        return;
+      }
+      if (!res.ok) throw new Error("Failed to load CRM data");
+      const data = await res.json();
+      setAppointments(data.appointments || []);
+      setInquiries(data.inquiries || []);
+      setContacts(data.contacts || []);
+    } catch {
+      setCrmError("Could not load records. Please check database connection.");
+    } finally {
+      setLoadingCrm(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!authenticated) {
+      loadCaptcha();
+    } else {
+      loadCrmData();
+    }
+  }, [authenticated, loadCaptcha, loadCrmData]);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoggingIn(true);
+    setLoginError("");
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username,
+          password,
+          captchaAnswer,
+          captchaToken,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setLoginError(data.error || "Login failed");
+        await loadCaptcha();
+        return;
+      }
+      setAuthenticated(true);
+      setPassword("");
+      setCaptchaAnswer("");
+    } catch {
+      setLoginError("Network error while signing in.");
+    } finally {
+      setLoggingIn(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    await fetch("/api/admin/logout", { method: "POST" });
+    setAuthenticated(false);
+  };
+
+  const handleSaveEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingAppt) return;
+    setSaving(true);
+    try {
+      const res = await fetch(`/api/admin/appointments/${editingAppt._id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          preferredDate: editingAppt.preferredDate,
+          preferredTime: editingAppt.preferredTime || "",
+          treatment: editingAppt.treatment,
+          specialist: editingAppt.specialist,
+          status: editingAppt.status,
+          salesNotes: editingAppt.salesNotes || "",
+        }),
+      });
+      if (res.ok) {
+        setEditingAppt(null);
+        await loadCrmData();
+      }
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleCreateBooking = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      const res = await fetch("/api/admin/appointments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newBooking),
+      });
+      if (res.ok) {
+        setShowCreateModal(false);
+        setNewBooking({
+          firstName: "",
+          lastName: "",
+          phone: "",
+          email: "",
+          preferredDate: "",
+          preferredTime: "10:00 AM - 12:00 PM",
+          treatment: "skin-consultation",
+          specialist: "dr-priya-kaushik",
+          status: "confirmed",
+          salesNotes: "",
+        });
+        await loadCrmData();
+      }
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleLeadStatus = async (
+    type: "inquiry" | "contact",
+    id: string,
+    status: "new" | "contacted" | "closed"
+  ) => {
+    await fetch(`/api/admin/leads/${type}/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status }),
+    });
+    await loadCrmData();
+  };
+
+  const stats = useMemo(() => {
+    const pending = appointments.filter(
+      (a) => a.status === "pending_approval"
+    ).length;
+    const called = appointments.filter((a) => a.status === "called").length;
+    const confirmed = appointments.filter(
+      (a) => a.status === "confirmed" || a.status === "in_treatment"
+    ).length;
+    const leads =
+      inquiries.filter((i) => i.status === "new").length +
+      contacts.filter((c) => c.status === "new").length;
+    return { pending, called, confirmed, leads };
+  }, [appointments, inquiries, contacts]);
+
+  const filteredAppointments = useMemo(() => {
+    const q = searchTerm.trim().toLowerCase();
+    return appointments.filter((item) => {
+      if (statusFilter !== "all" && item.status !== statusFilter) return false;
+      if (!q) return true;
+      return (
+        `${item.firstName} ${item.lastName}`.toLowerCase().includes(q) ||
+        item.phone.toLowerCase().includes(q) ||
+        item.treatment.toLowerCase().includes(q)
+      );
+    });
+  }, [appointments, statusFilter, searchTerm]);
+
+  if (!authenticated) {
+    return (
+      <div className={styles.adminShell}>
+        <div className={styles.loginWrap}>
+          <form className={styles.loginCard} onSubmit={handleLogin}>
+            <span className={styles.loginBadge}>Clinic Staff Only</span>
+            <h1 className={styles.loginTitle}>DermaTrust Admin CRM</h1>
+            <p className={styles.loginSub}>
+              Sign in with your clinic password and security check to manage
+              bookings and enquiries.
+            </p>
+
+            {loginError && <div className={styles.errorBox}>{loginError}</div>}
+
+            <div className={styles.fieldGroup}>
+              <label className={styles.fieldLabel} htmlFor="admin-user">
+                Username
+              </label>
+              <input
+                id="admin-user"
+                type="text"
+                className={styles.input}
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className={styles.fieldGroup}>
+              <label className={styles.fieldLabel} htmlFor="admin-pass">
+                Password
+              </label>
+              <input
+                id="admin-pass"
+                type="password"
+                className={styles.input}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className={styles.fieldGroup}>
+              <label className={styles.fieldLabel} htmlFor="admin-captcha">
+                Security Check (CAPTCHA)
+              </label>
+              <div className={styles.captchaRow}>
+                <div className={styles.captchaBox}>
+                  {captchaQuestion || "Loading..."}
+                </div>
+                <button
+                  type="button"
+                  className={styles.refreshBtn}
+                  onClick={loadCaptcha}
+                >
+                  New Puzzle
+                </button>
+              </div>
+              <input
+                id="admin-captcha"
+                type="text"
+                className={styles.input}
+                placeholder="Type the answer"
+                value={captchaAnswer}
+                onChange={(e) => setCaptchaAnswer(e.target.value)}
+                required
+              />
+            </div>
+
+            <button
+              type="submit"
+              className={styles.primaryBtn}
+              disabled={loggingIn}
+            >
+              {loggingIn ? "Verifying..." : "Sign In to CRM"}
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.adminShell}>
+      <div className={styles.crmContainer}>
+        <div className={styles.topHeader}>
+          <div>
+            <h1>DermaTrust Clinic CRM</h1>
+            <p>
+              Manage booking approvals, sales follow-ups, date/time updates, and
+              patient enquiries.
+            </p>
+          </div>
+          <div className={styles.headerActions}>
+            <button
+              type="button"
+              className={`${styles.actionBtn} ${styles.actionBtnPrimary}`}
+              onClick={() => setShowCreateModal(true)}
+            >
+              + New Booking
+            </button>
+            <button
+              type="button"
+              className={styles.actionBtn}
+              onClick={loadCrmData}
+            >
+              {loadingCrm ? "Refreshing..." : "Refresh"}
+            </button>
+            <button
+              type="button"
+              className={styles.actionBtn}
+              onClick={handleLogout}
+            >
+              Sign Out
+            </button>
+          </div>
+        </div>
+
+        {crmError && <div className={styles.errorBox}>{crmError}</div>}
+
+        <div className={styles.statsGrid}>
+          <div className={`${styles.statCard} ${styles.statCardHighlight}`}>
+            <div className={styles.statLabel}>Pending Approval (Call Now)</div>
+            <div className={styles.statValue}>{stats.pending}</div>
+          </div>
+          <div className={styles.statCard}>
+            <div className={styles.statLabel}>Called / Follow-Up</div>
+            <div className={styles.statValue}>{stats.called}</div>
+          </div>
+          <div className={styles.statCard}>
+            <div className={styles.statLabel}>Confirmed &amp; In Treatment</div>
+            <div className={styles.statValue}>{stats.confirmed}</div>
+          </div>
+          <div className={styles.statCard}>
+            <div className={styles.statLabel}>New Enquiries &amp; Messages</div>
+            <div className={styles.statValue}>{stats.leads}</div>
+          </div>
+        </div>
+
+        <div className={styles.toolbar}>
+          <div className={styles.tabs}>
+            <button
+              type="button"
+              className={`${styles.tabBtn} ${activeTab === "bookings" ? styles.tabBtnActive : ""}`}
+              onClick={() => setActiveTab("bookings")}
+            >
+              Bookings ({appointments.length})
+            </button>
+            <button
+              type="button"
+              className={`${styles.tabBtn} ${activeTab === "inquiries" ? styles.tabBtnActive : ""}`}
+              onClick={() => setActiveTab("inquiries")}
+            >
+              Treatment Enquiries ({inquiries.length})
+            </button>
+            <button
+              type="button"
+              className={`${styles.tabBtn} ${activeTab === "contacts" ? styles.tabBtnActive : ""}`}
+              onClick={() => setActiveTab("contacts")}
+            >
+              Contact Messages ({contacts.length})
+            </button>
+          </div>
+
+          <input
+            type="search"
+            className={styles.searchInput}
+            placeholder="Search name, phone, treatment..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+
+        {activeTab === "bookings" && (
+          <>
+            <div className={styles.filterPills}>
+              {(
+                [
+                  ["all", "All"],
+                  ["pending_approval", "Pending Approval"],
+                  ["called", "Called"],
+                  ["confirmed", "Confirmed"],
+                  ["in_treatment", "In Treatment"],
+                  ["completed", "Completed"],
+                  ["cancelled", "Cancelled"],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={`${styles.pill} ${statusFilter === key ? styles.pillActive : ""}`}
+                  onClick={() => setStatusFilter(key)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className={styles.listGrid}>
+              {filteredAppointments.map((appt) => (
+                <div key={appt._id} className={styles.recordCard}>
+                  <div className={styles.recordMain}>
+                    <div className={styles.recordTitleRow}>
+                      <span className={styles.recordName}>
+                        {appt.firstName} {appt.lastName}
+                      </span>
+                      <span className={`${styles.badge} ${badgeClass(appt.status)}`}>
+                        {STATUS_LABELS[appt.status] || appt.status}
+                      </span>
+                    </div>
+                    <div className={styles.recordMeta}>
+                      <span>
+                        <strong>Date:</strong> {appt.preferredDate}
+                      </span>
+                      <span>
+                        <strong>Time:</strong>{" "}
+                        {appt.preferredTime || "To be confirmed on call"}
+                      </span>
+                      <span>
+                        <strong>Treatment:</strong> {appt.treatment}
+                      </span>
+                      <span>
+                        <strong>Phone:</strong> {appt.phone}
+                      </span>
+                    </div>
+                    {appt.salesNotes && (
+                      <div className={styles.recordNote}>
+                        <strong>Notes:</strong> {appt.salesNotes}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className={styles.recordActions}>
+                    <a href={`tel:${appt.phone}`} className={styles.quickLink}>
+                      Call
+                    </a>
+                    <a
+                      href={`https://wa.me/${cleanWhatsappPhone(appt.phone)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.quickLink}
+                    >
+                      WhatsApp
+                    </a>
+                    <button
+                      type="button"
+                      className={`${styles.actionBtn} ${styles.actionBtnPrimary}`}
+                      onClick={() => setEditingAppt(appt)}
+                    >
+                      Edit / Approve
+                    </button>
+                  </div>
+                </div>
+              ))}
+              {filteredAppointments.length === 0 && (
+                <div className={styles.recordCard}>
+                  No bookings match the current filter.
+                </div>
+              )}
+            </div>
+          </>
+        )}
+
+        {activeTab === "inquiries" && (
+          <div className={styles.listGrid}>
+            {inquiries.map((inq) => (
+              <div key={inq._id} className={styles.recordCard}>
+                <div className={styles.recordMain}>
+                  <div className={styles.recordTitleRow}>
+                    <span className={styles.recordName}>{inq.fullName}</span>
+                    <span className={`${styles.badge} ${styles.badgeCalled}`}>
+                      {inq.status}
+                    </span>
+                  </div>
+                  <div className={styles.recordMeta}>
+                    <span>
+                      <strong>Concern:</strong> {inq.concern}
+                    </span>
+                    <span>
+                      <strong>Phone:</strong> {inq.phone}
+                    </span>
+                    <span>
+                      <strong>Page:</strong> {inq.treatmentPage}
+                    </span>
+                  </div>
+                  {inq.message && (
+                    <div className={styles.recordNote}>{inq.message}</div>
+                  )}
+                </div>
+                <div className={styles.recordActions}>
+                  <a href={`tel:${inq.phone}`} className={styles.quickLink}>
+                    Call
+                  </a>
+                  <select
+                    className={styles.select}
+                    style={{ width: "auto" }}
+                    value={inq.status}
+                    onChange={(e) =>
+                      handleLeadStatus(
+                        "inquiry",
+                        inq._id,
+                        e.target.value as "new" | "contacted" | "closed"
+                      )
+                    }
+                  >
+                    <option value="new">New</option>
+                    <option value="contacted">Contacted</option>
+                    <option value="closed">Closed</option>
+                  </select>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {activeTab === "contacts" && (
+          <div className={styles.listGrid}>
+            {contacts.map((msg) => (
+              <div key={msg._id} className={styles.recordCard}>
+                <div className={styles.recordMain}>
+                  <div className={styles.recordTitleRow}>
+                    <span className={styles.recordName}>
+                      {msg.firstName} {msg.lastName}
+                    </span>
+                    <span className={`${styles.badge} ${styles.badgeCalled}`}>
+                      {msg.status}
+                    </span>
+                  </div>
+                  <div className={styles.recordMeta}>
+                    <span>
+                      <strong>Phone:</strong> {msg.phone}
+                    </span>
+                    <span>
+                      <strong>Email:</strong> {msg.email}
+                    </span>
+                  </div>
+                  <div className={styles.recordNote}>{msg.message}</div>
+                </div>
+                <div className={styles.recordActions}>
+                  <a href={`tel:${msg.phone}`} className={styles.quickLink}>
+                    Call
+                  </a>
+                  <select
+                    className={styles.select}
+                    style={{ width: "auto" }}
+                    value={msg.status}
+                    onChange={(e) =>
+                      handleLeadStatus(
+                        "contact",
+                        msg._id,
+                        e.target.value as "new" | "contacted" | "closed"
+                      )
+                    }
+                  >
+                    <option value="new">New</option>
+                    <option value="contacted">Contacted</option>
+                    <option value="closed">Closed</option>
+                  </select>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {editingAppt && (
+        <div className={styles.modalBackdrop}>
+          <form className={styles.modalCard} onSubmit={handleSaveEdit}>
+            <div className={styles.modalHeader}>
+              <h2>
+                Update Booking — {editingAppt.firstName} {editingAppt.lastName}
+              </h2>
+              <button
+                type="button"
+                className={styles.closeBtn}
+                onClick={() => setEditingAppt(null)}
+              >
+                ×
+              </button>
+            </div>
+
+            <div className={styles.twoCol}>
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Confirmed Date</label>
+                <input
+                  type="date"
+                  className={styles.input}
+                  value={editingAppt.preferredDate}
+                  onChange={(e) =>
+                    setEditingAppt({
+                      ...editingAppt,
+                      preferredDate: e.target.value,
+                    })
+                  }
+                  required
+                />
+              </div>
+
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Confirmed Time Slot</label>
+                <select
+                  className={styles.select}
+                  value={editingAppt.preferredTime || ""}
+                  onChange={(e) =>
+                    setEditingAppt({
+                      ...editingAppt,
+                      preferredTime: e.target.value,
+                    })
+                  }
+                >
+                  <option value="">Not set yet</option>
+                  {TIME_SLOTS.map((slot) => (
+                    <option key={slot} value={slot}>
+                      {slot}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className={styles.twoCol}>
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Booking Status</label>
+                <select
+                  className={styles.select}
+                  value={editingAppt.status}
+                  onChange={(e) =>
+                    setEditingAppt({
+                      ...editingAppt,
+                      status: e.target.value as AppointmentStatus,
+                    })
+                  }
+                >
+                  {Object.entries(STATUS_LABELS).map(([val, label]) => (
+                    <option key={val} value={val}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Treatment</label>
+                <select
+                  className={styles.select}
+                  value={editingAppt.treatment}
+                  onChange={(e) =>
+                    setEditingAppt({
+                      ...editingAppt,
+                      treatment: e.target.value,
+                    })
+                  }
+                >
+                  {TREATMENTS.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className={styles.fieldGroup}>
+              <label className={styles.fieldLabel}>Sales / Clinic Notes</label>
+              <textarea
+                className={styles.textarea}
+                placeholder="Notes from call with patient..."
+                value={editingAppt.salesNotes || ""}
+                onChange={(e) =>
+                  setEditingAppt({ ...editingAppt, salesNotes: e.target.value })
+                }
+              />
+            </div>
+
+            <button
+              type="submit"
+              className={styles.primaryBtn}
+              disabled={saving}
+            >
+              {saving ? "Saving..." : "Save & Update Booking"}
+            </button>
+          </form>
+        </div>
+      )}
+
+      {showCreateModal && (
+        <div className={styles.modalBackdrop}>
+          <form className={styles.modalCard} onSubmit={handleCreateBooking}>
+            <div className={styles.modalHeader}>
+              <h2>Create New Booking</h2>
+              <button
+                type="button"
+                className={styles.closeBtn}
+                onClick={() => setShowCreateModal(false)}
+              >
+                ×
+              </button>
+            </div>
+
+            <div className={styles.twoCol}>
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>First Name</label>
+                <input
+                  type="text"
+                  className={styles.input}
+                  value={newBooking.firstName}
+                  onChange={(e) =>
+                    setNewBooking({ ...newBooking, firstName: e.target.value })
+                  }
+                  required
+                />
+              </div>
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Last Name</label>
+                <input
+                  type="text"
+                  className={styles.input}
+                  value={newBooking.lastName}
+                  onChange={(e) =>
+                    setNewBooking({ ...newBooking, lastName: e.target.value })
+                  }
+                  required
+                />
+              </div>
+            </div>
+
+            <div className={styles.twoCol}>
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Phone</label>
+                <input
+                  type="tel"
+                  className={styles.input}
+                  value={newBooking.phone}
+                  onChange={(e) =>
+                    setNewBooking({ ...newBooking, phone: e.target.value })
+                  }
+                  required
+                />
+              </div>
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Email (Optional)</label>
+                <input
+                  type="email"
+                  className={styles.input}
+                  value={newBooking.email}
+                  onChange={(e) =>
+                    setNewBooking({ ...newBooking, email: e.target.value })
+                  }
+                />
+              </div>
+            </div>
+
+            <div className={styles.twoCol}>
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Date</label>
+                <input
+                  type="date"
+                  className={styles.input}
+                  value={newBooking.preferredDate}
+                  onChange={(e) =>
+                    setNewBooking({
+                      ...newBooking,
+                      preferredDate: e.target.value,
+                    })
+                  }
+                  required
+                />
+              </div>
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Time Slot</label>
+                <select
+                  className={styles.select}
+                  value={newBooking.preferredTime}
+                  onChange={(e) =>
+                    setNewBooking({
+                      ...newBooking,
+                      preferredTime: e.target.value,
+                    })
+                  }
+                >
+                  {TIME_SLOTS.map((slot) => (
+                    <option key={slot} value={slot}>
+                      {slot}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className={styles.twoCol}>
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Treatment</label>
+                <select
+                  className={styles.select}
+                  value={newBooking.treatment}
+                  onChange={(e) =>
+                    setNewBooking({ ...newBooking, treatment: e.target.value })
+                  }
+                >
+                  {TREATMENTS.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Status</label>
+                <select
+                  className={styles.select}
+                  value={newBooking.status}
+                  onChange={(e) =>
+                    setNewBooking({
+                      ...newBooking,
+                      status: e.target.value as AppointmentStatus,
+                    })
+                  }
+                >
+                  {Object.entries(STATUS_LABELS).map(([val, label]) => (
+                    <option key={val} value={val}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className={styles.fieldGroup}>
+              <label className={styles.fieldLabel}>Notes</label>
+              <textarea
+                className={styles.textarea}
+                value={newBooking.salesNotes}
+                onChange={(e) =>
+                  setNewBooking({ ...newBooking, salesNotes: e.target.value })
+                }
+              />
+            </div>
+
+            <button
+              type="submit"
+              className={styles.primaryBtn}
+              disabled={saving}
+            >
+              {saving ? "Creating..." : "Create Booking"}
+            </button>
+          </form>
+        </div>
+      )}
+    </div>
+  );
+}

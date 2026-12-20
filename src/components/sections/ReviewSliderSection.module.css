@@ -1,0 +1,254 @@
+.reviewSliderSection {
+  --review-gold: #c5a05a;
+  --review-ink: #30302e;
+  padding: 50px 20px;
+  background: #ffffff;
+  color: var(--review-ink);
+  overflow: hidden;
+}
+
+.reviewWrap {
+  max-width: 1150px;
+  margin: auto;
+}
+
+.reviewHeading {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.reviewEyebrow {
+  display: inline-block;
+  color: var(--review-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+}
+
+.reviewHeading h2 {
+  font-family: var(--accent-font, Georgia, serif);
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 400;
+  line-height: 1.12;
+  margin: 0;
+  color: var(--review-ink);
+}
+
+.reviewHeading h2 span {
+  color: var(--review-gold);
+  font-style: italic;
+}
+
+.reviewHeading p {
+  color: #858580;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-top: 18px;
+}
+
+.reviewSlider {
+  overflow: hidden;
+  padding: 8px 2px 18px;
+  touch-action: pan-y;
+}
+
+.reviewTrack {
+  display: flex;
+  align-items: stretch;
+  transition: transform 0.55s cubic-bezier(0.22, 0.7, 0.25, 1);
+  will-change: transform;
+}
+
+.reviewSlide {
+  flex: 0 0 33.333333%;
+  min-width: 0;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.reviewCard {
+  height: 100%;
+  min-height: 285px;
+  box-sizing: border-box;
+  padding: 30px 26px;
+  border: 1px solid #f0ded5;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff 40%, #fff5f0);
+  box-shadow: 0 12px 35px rgba(205, 95, 55, 0.06);
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.reviewCard:hover {
+  transform: translateY(-5px);
+  border-color: var(--review-gold);
+  box-shadow: 0 18px 35px rgba(205, 95, 55, 0.12);
+}
+
+.reviewCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reviewMark {
+  color: var(--review-gold);
+  font-family: Georgia, serif;
+  font-size: 56px;
+  line-height: 0.8;
+}
+
+.reviewStars {
+  color: var(--review-gold);
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.reviewText {
+  min-height: 105px;
+  color: #696b67;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.85;
+  margin: 24px 0;
+}
+
+.reviewPerson {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #f0ded5;
+  padding-top: 18px;
+}
+
+.reviewAvatar {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fbe8df;
+  color: var(--review-gold);
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.reviewPerson h4 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.reviewPerson div:nth-child(2) span {
+  color: #99948b;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.reviewNumber {
+  margin-left: auto;
+  color: #dda18a;
+  font-family: Georgia, serif;
+  font-size: 18px;
+}
+
+.reviewControls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.reviewArrow {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid #f0ded5;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--review-gold);
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.reviewArrow:hover:not(:disabled) {
+  background: var(--review-gold);
+  border-color: var(--review-gold);
+  color: #ffffff;
+}
+
+.reviewArrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.reviewDots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.reviewDot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #ead5cb;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.reviewDotActive {
+  width: 25px;
+  background: var(--review-gold);
+}
+
+@media (max-width: 900px) {
+  .reviewSliderSection {
+    padding: 70px 16px;
+  }
+
+  .reviewSlide {
+    flex-basis: 50%;
+  }
+}
+
+@media (max-width: 600px) {
+  .reviewSliderSection {
+    padding: 55px 12px;
+  }
+
+  .reviewHeading {
+    margin-bottom: 28px;
+  }
+
+  .reviewHeading h2 {
+    font-size: 38px;
+  }
+
+  .reviewEyebrow {
+    letter-spacing: 2.5px;
+  }
+
+  .reviewSlide {
+    flex-basis: 100%;
+    padding: 0 5px;
+  }
+
+  .reviewCard {
+    min-height: 270px;
+    padding: 25px 22px;
+  }
+
+  .reviewText {
+    min-height: auto;
+  }
+}

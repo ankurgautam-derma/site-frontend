@@ -1,0 +1,203 @@
+.ourServices {
+  padding: 100px 0;
+}
+
+.servicesIntroText {
+  max-width: 850px;
+  margin: 20px auto 45px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #666666;
+}
+
+.servicesGrid {
+  row-gap: 30px;
+}
+
+.serviceCard {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #2b1b12;
+  border: 1px solid rgba(217, 181, 116, 0.3);
+  box-shadow: 0 8px 25px rgba(43, 27, 18, 0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.serviceCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(43, 27, 18, 0.13);
+}
+
+.serviceImage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.serviceImage a {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.serviceImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.serviceCard:hover .serviceImage img {
+  transform: scale(1.08);
+}
+
+.serviceOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(31, 19, 12, 0.97) 0%,
+    rgba(43, 27, 18, 0.72) 40%,
+    rgba(43, 27, 18, 0.12) 100%
+  );
+  transition: background 0.4s ease;
+}
+
+.serviceCard:hover .serviceOverlay {
+  background: linear-gradient(
+    to top,
+    rgba(31, 19, 12, 0.98) 0%,
+    rgba(43, 27, 18, 0.78) 55%,
+    rgba(43, 27, 18, 0.25) 100%
+  );
+}
+
+.serviceOverlayContent {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 30px;
+  color: #ffffff;
+}
+
+.serviceNumber {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #e5c28c;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.serviceOverlayContent h2,
+.serviceOverlayContent h3 {
+  margin: 0 0 12px;
+  color: #fff8ed;
+  font-size: 25px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.serviceOverlayContent p {
+  margin: 0 0 20px;
+  color: rgba(255, 248, 237, 0.88);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.serviceExplore {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #e1bf80;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: gap 0.3s ease;
+}
+
+.serviceExplore i {
+  font-size: 13px;
+}
+
+.serviceCard:hover .serviceExplore {
+  gap: 18px;
+}
+
+.servicesClosingContent {
+  margin-top: 65px;
+  padding: 55px 25px;
+  background: #f5f1ec;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.servicesClosingInner {
+  max-width: 800px;
+  margin: auto;
+}
+
+.closingSubtitle {
+  display: block;
+  color: #a47b50;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.servicesClosingInner h2 {
+  font-size: 34px;
+  line-height: 1.3;
+  margin-bottom: 18px;
+  color: #222222;
+}
+
+.servicesClosingInner p {
+  color: #666666;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+@media only screen and (max-width: 991px) {
+  .ourServices {
+    padding: 50px 0;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .serviceCard {
+    height: 390px;
+  }
+
+  .serviceOverlayContent {
+    padding: 22px;
+  }
+
+  .serviceOverlayContent h2,
+  .serviceOverlayContent h3 {
+    font-size: 21px;
+  }
+
+  .servicesClosingContent {
+    padding: 40px 20px;
+    margin-top: 40px;
+  }
+
+  .servicesClosingInner h2 {
+    font-size: 27px;
+  }
+}

@@ -1,0 +1,174 @@
+.whyChooseUs {
+  background-image: url("/images/why-choose-bg-shape.svg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% auto;
+  padding: 100px 0;
+}
+
+.whyChooseImages {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 0 50px 25px 0;
+  margin-right: 10px;
+}
+
+.whyChooseImages::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: var(--accent-color);
+  border-radius: 30px;
+  width: 415px;
+  height: 345px;
+}
+
+.whyChooseImage {
+  position: relative;
+  width: calc(50% - 15px);
+  z-index: 1;
+}
+
+.img2 {
+  margin-top: 90px;
+}
+
+.whyChooseImage figure {
+  display: block;
+  border-radius: 30px;
+}
+
+.whyChooseImage img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1.546;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.yearsExperienceText {
+  position: absolute;
+  right: 12px;
+  bottom: 35px;
+  transform: rotate(-180deg);
+  writing-mode: vertical-rl;
+}
+
+.yearsExperienceText p {
+  font-family: var(--accent-font);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white-color);
+  margin: 0;
+}
+
+.whyChooseContactBox h3 {
+  font-size: 22px;
+  line-height: 1.4em;
+}
+
+.whyChooseContactItem {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--divider-color);
+  margin-top: 40px;
+  padding-top: 40px;
+}
+
+.whyChooseContactItem .iconBox {
+  display: flex;
+  align-items: center;
+  margin-right: 20px;
+}
+
+.whyChooseContactItem .iconBox img {
+  max-width: 60px;
+  height: auto;
+  border-radius: 50%;
+}
+
+.whyChooseContactItem .iconBox i {
+  position: relative;
+  background: var(--accent-color);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  color: var(--white-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -18px;
+}
+
+.whyChooseContactItemContent p {
+  margin: 0;
+}
+
+.whyChooseContactItemContent p a {
+  font-family: var(--accent-font);
+  font-size: 22px;
+  color: var(--primary-color);
+  margin-left: 5px;
+  transition: all 0.3s ease-in-out;
+}
+
+.whyChooseContactItemContent p a:hover {
+  color: var(--accent-color);
+}
+
+@media only screen and (max-width: 991px) {
+  .whyChooseUs {
+    padding: 50px 0;
+  }
+
+  .whyChooseImages {
+    margin-right: 0;
+    margin-bottom: 30px;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .whyChooseImages {
+    gap: 15px;
+    padding: 0 38px 18px 0;
+  }
+
+  .whyChooseImage {
+    width: calc(50% - 8px);
+  }
+
+  .img2 {
+    margin-top: 45px;
+  }
+
+  .whyChooseImages::before {
+    width: 240px;
+    height: 220px;
+  }
+
+  .yearsExperienceText {
+    right: 8px;
+    bottom: 20px;
+  }
+
+  .whyChooseContactBox h3 {
+    font-size: 18px;
+  }
+
+  .whyChooseContactItem {
+    margin-top: 25px;
+    padding-top: 25px;
+  }
+
+  .whyChooseContactItem .iconBox {
+    margin-right: 12px;
+  }
+
+  .whyChooseContactItemContent p a {
+    font-size: 18px;
+  }
+}

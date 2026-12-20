@@ -1,0 +1,589 @@
+.priyaDoctorSection {
+  --priya-plum: #481e0b;
+  --priya-gold: #b99461;
+  --priya-cream: #faf6f5;
+  --priya-text: #51434d;
+
+  position: relative;
+  width: 100%;
+  padding: 80px 22px;
+  overflow: hidden;
+  background: radial-gradient(
+      circle at 5% 5%,
+      rgba(185, 148, 97, 0.1),
+      transparent 28%
+    ),
+    var(--priya-cream);
+  color: var(--priya-text);
+  font-family: inherit;
+}
+
+.priyaDoctorContainer {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.priyaDoctorCard {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(30px, 5vw, 70px);
+  align-items: center;
+  padding: clamp(25px, 4vw, 55px);
+  border: 1px solid #eadde5;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 20px 65px rgba(66, 27, 55, 0.07);
+}
+
+.priyaDoctorVisual {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  padding-bottom: 72px;
+}
+
+.priyaImageFrame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid #e3d0bc;
+  border-radius: 190px 190px 22px 22px;
+  background: #eee6e4;
+}
+
+.priyaImageFrame::after {
+  position: absolute;
+  inset: 45% 0 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(37, 18, 31, 0.15));
+}
+
+.priyaImageFrame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  transition: transform 0.65s ease;
+}
+
+.priyaDoctorCard:hover .priyaImageFrame img {
+  transform: scale(1.035);
+}
+
+.priyaImageLabel {
+  position: absolute;
+  z-index: 2;
+  bottom: 18px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 11px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--priya-plum);
+  font-size: 12px;
+  font-weight: 600;
+  transform: translateX(-50%);
+}
+
+.priyaStatusDot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #63a47c;
+}
+
+.priyaExperienceNote {
+  position: absolute;
+  right: -16px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 19px;
+  border: 1px solid #eadfd5;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(66, 27, 55, 0.1);
+}
+
+.priyaNoteIcon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #f5ece1;
+  color: var(--priya-gold);
+  font-size: 22px;
+}
+
+.priyaExperienceNote strong,
+.priyaExperienceNote small {
+  display: block;
+}
+
+.priyaExperienceNote strong {
+  color: var(--priya-plum);
+  font-size: 13px;
+}
+
+.priyaExperienceNote small {
+  margin-top: 4px;
+  color: #81747d;
+  font-size: 11px;
+}
+
+.priyaDoctorContent {
+  min-width: 0;
+}
+
+.priyaEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 18px;
+  color: #987447;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  line-height: 1.6;
+}
+
+.priyaEyebrowLine {
+  width: 35px;
+  height: 2px;
+  flex-shrink: 0;
+  background: var(--priya-gold);
+}
+
+.priyaDoctorContent h2 {
+  margin: 0;
+  color: var(--priya-plum);
+  font-size: clamp(36px, 4.2vw, 57px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -1.4px;
+  overflow-wrap: anywhere;
+}
+
+.priyaDoctorContent h2 span {
+  color: var(--priya-gold);
+}
+
+.priyaQualification {
+  margin: 17px 0 20px;
+  color: #796271;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.priyaQualification span {
+  padding: 0 7px;
+  color: var(--priya-gold);
+}
+
+.priyaDoctorDescription {
+  margin: 0;
+  color: #6b5b66;
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.priyaSpecialityList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.priyaSpecialityList span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 13px;
+  border: 1px solid #eadfe7;
+  border-radius: 30px;
+  background: #fbf7fa;
+  color: var(--priya-plum);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.priyaSpecialityList i {
+  color: var(--priya-gold);
+  font-size: 13px;
+  font-style: normal;
+}
+
+.priyaContactDetails {
+  display: grid;
+  gap: 17px;
+  margin-top: 25px;
+  padding: 21px 0;
+  border-top: 1px solid #eee4e9;
+  border-bottom: 1px solid #eee4e9;
+}
+
+.priyaContactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.priyaContactIcon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #f7eee8;
+  color: var(--priya-plum);
+  font-size: 21px;
+}
+
+.priyaContactItem > div {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.priyaContactItem small {
+  display: block;
+  margin-bottom: 5px;
+  color: #987447;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  line-height: 1.6;
+}
+
+.priyaContactItem a {
+  color: var(--priya-plum);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.priyaContactItem p {
+  margin: 0;
+  color: #665762;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.priyaDoctorActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.priyaBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 51px;
+  padding: 14px 20px;
+  border: 1px solid var(--priya-plum);
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.priyaBtn:hover {
+  transform: translateY(-3px);
+}
+
+.priyaBtnPrimary {
+  background: var(--priya-plum);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(66, 27, 55, 0.15);
+}
+
+.priyaBtnPrimary:hover {
+  background: #5c294b;
+  color: #ffffff;
+  box-shadow: 0 12px 24px rgba(66, 27, 55, 0.18);
+}
+
+.priyaBtnOutline {
+  border-color: #e2d2dc;
+  background: #ffffff;
+  color: var(--priya-plum);
+}
+
+.priyaBtnOutline:hover {
+  border-color: var(--priya-gold);
+  background: #faf5ef;
+  color: var(--priya-plum);
+}
+
+.priyaInstagramLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 22px;
+  color: #786272;
+  font-size: 13px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.priyaInstagramLink:hover {
+  color: var(--priya-plum);
+}
+
+.priyaInstagramIcon {
+  font-size: 23px;
+  color: #a46d83;
+}
+
+.priyaInstagramLink > span:last-child {
+  color: var(--priya-gold);
+}
+
+.priyaBottomStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 24px;
+  padding: 24px 25px;
+  border: 1px solid #eadde5;
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.priyaBottomItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.priyaBottomItem > span {
+  color: var(--priya-gold);
+  font-size: 26px;
+}
+
+.priyaBottomItem p {
+  margin: 0;
+  color: #776571;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.priyaBottomItem strong {
+  display: block;
+  color: var(--priya-plum);
+  font-size: 13px;
+}
+
+@media (max-width: 850px) {
+  .priyaDoctorSection {
+    padding: 55px 18px;
+  }
+
+  .priyaDoctorCard {
+    grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.25fr);
+    gap: 30px;
+    padding: 28px;
+  }
+
+  .priyaExperienceNote {
+    right: -8px;
+    padding: 12px;
+  }
+
+  .priyaDoctorContent h2 {
+    font-size: clamp(32px, 5vw, 43px);
+  }
+
+  .priyaSpecialityList {
+    gap: 8px;
+  }
+
+  .priyaSpecialityList span {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .priyaBottomStrip {
+    padding: 20px 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .priyaDoctorSection {
+    padding: 42px 14px;
+  }
+
+  .priyaDoctorCard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 35px;
+    padding: 22px 17px 25px;
+    border-radius: 20px;
+  }
+
+  .priyaDoctorVisual {
+    width: min(100%, 310px);
+    padding-bottom: 72px;
+  }
+
+  .priyaImageFrame {
+    aspect-ratio: 4 / 4.6;
+    border-radius: 160px 160px 18px 18px;
+  }
+
+  .priyaImageLabel {
+    bottom: 14px;
+    padding: 8px 13px;
+    font-size: 11px;
+  }
+
+  .priyaExperienceNote {
+    right: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    bottom: 0;
+    gap: 9px;
+    padding: 10px 12px;
+  }
+
+  .priyaNoteIcon {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+
+  .priyaExperienceNote strong {
+    font-size: 11px;
+  }
+
+  .priyaExperienceNote small {
+    font-size: 10px;
+  }
+
+  .priyaDoctorContent {
+    text-align: center;
+  }
+
+  .priyaEyebrow {
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 9px;
+    letter-spacing: 1.7px;
+  }
+
+  .priyaEyebrowLine {
+    width: 23px;
+  }
+
+  .priyaDoctorContent h2 {
+    font-size: clamp(34px, 9vw, 45px);
+    letter-spacing: -0.7px;
+  }
+
+  .priyaQualification {
+    margin: 12px 0 17px;
+    font-size: 14px;
+  }
+
+  .priyaDoctorDescription {
+    font-size: 13px;
+    line-height: 1.85;
+    text-align: left;
+  }
+
+  .priyaSpecialityList {
+    justify-content: center;
+    gap: 8px;
+    margin: 21px 0;
+  }
+
+  .priyaSpecialityList span {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
+  .priyaContactDetails {
+    text-align: left;
+  }
+
+  .priyaContactItem a {
+    font-size: 14px;
+  }
+
+  .priyaContactItem p {
+    font-size: 12px;
+  }
+
+  .priyaDoctorActions {
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .priyaBtn {
+    width: 100%;
+    min-height: 49px;
+  }
+
+  .priyaInstagramLink {
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  .priyaBottomStrip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 8px 20px;
+    border-radius: 14px;
+  }
+
+  .priyaBottomItem {
+    justify-content: flex-start;
+    padding: 13px 0;
+  }
+
+  .priyaBottomItem + .priyaBottomItem {
+    border-top: 1px solid #eee4e9;
+  }
+
+  .priyaBottomItem > span {
+    width: 35px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .priyaDoctorSection {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .priyaDoctorCard {
+    padding: 18px 13px 22px;
+  }
+}

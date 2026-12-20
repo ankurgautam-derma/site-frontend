@@ -1,0 +1,319 @@
+.dermaHero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.dermaHero :global(.swiper),
+.dermaHero :global(.swiper-wrapper) {
+  width: 100%;
+  height: 100%;
+}
+
+.dermaHeroSlide {
+  position: relative;
+  min-height: 680px;
+  height: min(780px, calc(100vh - 155px));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #21170f;
+}
+
+.dermaHeroImage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.dermaHeroImage img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.dermaHeroOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(28, 19, 12, 0.91) 0%,
+    rgba(36, 24, 15, 0.79) 38%,
+    rgba(42, 28, 17, 0.42) 67%,
+    rgba(28, 19, 12, 0.1) 100%
+  );
+}
+
+.dermaHero :global(.container) {
+  position: relative;
+  z-index: 2;
+}
+
+.dermaHeroContent {
+  max-width: 690px;
+  padding: 85px 0 115px;
+  color: #ffffff;
+}
+
+.dermaHeroTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  color: #e7c27d;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.dermaHeroTag i {
+  font-size: 20px;
+}
+
+.heroTitle {
+  margin: 0 0 24px;
+  color: #ffffff;
+  font-family: var(--accent-font);
+  font-size: clamp(48px, 5.5vw, 78px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -1.8px;
+}
+
+.heroTitle span {
+  color: #dfb45f;
+}
+
+.dermaHeroContent p {
+  max-width: 560px;
+  margin: 0 0 32px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.dermaHeroActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.dermaBtn {
+  min-height: 55px;
+  padding: 16px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.dermaBtnGold {
+  background: #b58a3b;
+  border-color: #b58a3b;
+  color: #ffffff;
+}
+
+.dermaBtnGold:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #8a641f;
+}
+
+.dermaBtnLight {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+}
+
+.dermaBtnLight:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #302116;
+}
+
+.dermaHeroTrust {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+  margin-top: 32px;
+}
+
+.dermaHeroTrust span {
+  color: #f6e7cb;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+.dermaHeroTrust i {
+  margin-right: 7px;
+  color: #dfb45f;
+}
+
+.dermaHeroSlideNumber {
+  position: absolute;
+  z-index: 3;
+  right: 5%;
+  bottom: 35px;
+  color: #e9d4ae;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.dermaHeroSlideNumber span {
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.dermaHeroControls {
+  position: absolute;
+  z-index: 10;
+  bottom: 27px;
+  left: 5%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.dermaHeroNavBtn {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(229, 195, 133, 0.65);
+  border-radius: 50%;
+  background: transparent;
+  color: #f3d69d;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dermaHeroNavBtn:hover {
+  color: #24190f;
+  background: #dfb45f;
+  border-color: #dfb45f;
+}
+
+.dermaHeroPagination {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.heroBullet {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0.55;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.heroBulletActive {
+  width: 24px;
+  border-radius: 10px;
+  background: #dfb45f;
+  opacity: 1;
+}
+
+@media (max-width: 991px) {
+  .dermaHeroSlide {
+    min-height: 620px;
+    height: 75vh;
+  }
+
+  .dermaHeroContent {
+    max-width: 610px;
+    padding: 75px 0 115px;
+  }
+
+  .dermaHeroOverlay {
+    background: linear-gradient(
+      90deg,
+      rgba(28, 19, 12, 0.88),
+      rgba(28, 19, 12, 0.6)
+    );
+  }
+
+  .heroTitle {
+    font-size: clamp(45px, 7vw, 66px);
+  }
+}
+
+@media (max-width: 575px) {
+  .dermaHeroSlide {
+    min-height: 650px;
+    height: 78vh;
+  }
+
+  .dermaHeroImage img {
+    object-position: 62% center;
+  }
+
+  .dermaHeroOverlay {
+    background: linear-gradient(
+      90deg,
+      rgba(28, 19, 12, 0.86),
+      rgba(28, 19, 12, 0.56)
+    );
+  }
+
+  .dermaHeroContent {
+    padding: 65px 0 125px;
+  }
+
+  .dermaHeroTag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .heroTitle {
+    font-size: 43px;
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .dermaHeroContent p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+  }
+
+  .dermaHeroActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dermaBtn {
+    width: 100%;
+    min-height: 50px;
+  }
+
+  .dermaHeroSlideNumber {
+    bottom: 26px;
+    right: 88px;
+  }
+
+  .dermaHeroControls {
+    bottom: 20px;
+    left: 20px;
+  }
+}

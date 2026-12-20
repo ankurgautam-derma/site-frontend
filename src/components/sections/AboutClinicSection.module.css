@@ -1,0 +1,227 @@
+.aboutUs {
+  padding: 100px 0;
+}
+
+.aboutUsImages {
+  background: url("/images/about-us-image-bg-shape.svg") no-repeat;
+  background-position: top 30px left 70px;
+  background-size: 76px auto;
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: 20px;
+}
+
+.aboutImg1,
+.aboutImg2 {
+  width: 100%;
+}
+
+.aboutImg1 {
+  position: relative;
+  padding-left: 240px;
+}
+
+.aboutImg2 {
+  max-width: 360px;
+  margin-top: -312px;
+}
+
+.aboutImg1 figure,
+.aboutImg2 figure {
+  display: block;
+  border-radius: 30px;
+}
+
+.aboutImg1 figure img,
+.aboutImg2 figure img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 30px;
+  aspect-ratio: 1 / 1.257;
+}
+
+.companyExperienceCircle {
+  position: absolute;
+  right: 50%;
+  bottom: 0;
+  transform: translate(100%, 50%);
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.companyExperienceCircle img {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  border-radius: 50%;
+  animation: infiniterotate 25s infinite linear;
+}
+
+.aboutExperienceBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 30px;
+}
+
+.aboutExperienceList,
+.aboutExperienceImage {
+  width: calc(50% - 15px);
+}
+
+.aboutExperienceList ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.aboutExperienceList ul li {
+  position: relative;
+  line-height: 1.5em;
+  margin-bottom: 15px;
+  padding-left: 30px;
+}
+
+.aboutExperienceList ul li:last-child {
+  margin-bottom: 0;
+}
+
+.aboutExperienceList ul li::before {
+  content: "\f14a";
+  font-family: "FontAwesome";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--accent-color);
+}
+
+.aboutExperienceImage figure {
+  display: block;
+  border-radius: 30px;
+}
+
+.aboutExperienceImage img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 0.596;
+  object-fit: cover;
+  border-radius: 30px;
+}
+
+.aboutUsBody {
+  background: var(--secondary-color);
+  border-radius: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 30px;
+  margin-top: 40px;
+}
+
+.aboutContactBox {
+  display: flex;
+  align-items: center;
+}
+
+.aboutContactBox .iconBox {
+  background: var(--white-color);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.aboutContactBox .iconBox i {
+  font-size: 22px;
+  color: var(--accent-color);
+}
+
+.aboutContactBoxContent {
+  width: calc(100% - 60px);
+}
+
+.aboutContactBoxContent p {
+  margin-bottom: 5px;
+}
+
+.aboutContactBoxContent h3 {
+  font-size: 20px;
+}
+
+.aboutContactBoxContent h3 a {
+  color: inherit;
+  transition: all 0.3s ease-in-out;
+}
+
+.aboutContactBoxContent h3:hover a {
+  color: var(--accent-color);
+}
+
+@media only screen and (max-width: 991px) {
+  .aboutUs {
+    padding: 50px 0;
+  }
+
+  .aboutUsImages {
+    margin-right: 0;
+    margin-bottom: 30px;
+    background-position: top 25px left 90px;
+    background-size: 70px auto;
+  }
+
+  .aboutImg1 {
+    padding-left: 265px;
+  }
+
+  .aboutImg2 {
+    max-width: 390px;
+    margin-top: -330px;
+  }
+
+  .aboutUsBody {
+    margin-top: 30px;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .aboutUsImages {
+    background-position: top 0 left 30px;
+    background-size: 56px auto;
+  }
+
+  .aboutImg1 {
+    padding-left: 115px;
+  }
+
+  .aboutImg2 {
+    max-width: 220px;
+    margin-top: -170px;
+  }
+
+  .companyExperienceCircle {
+    transform: translate(55%, 50%);
+  }
+
+  .companyExperienceCircle img {
+    max-width: 130px;
+  }
+
+  .aboutExperienceList,
+  .aboutExperienceImage {
+    width: 100%;
+  }
+
+  .aboutUsBody {
+    padding: 20px;
+    gap: 20px;
+  }
+}

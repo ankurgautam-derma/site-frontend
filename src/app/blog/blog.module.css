@@ -1,0 +1,48 @@
+.pageBlog {
+  padding: 100px 0;
+}
+
+.pagePagination {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.paginationList {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.paginationList li a {
+  display: flex;
+  text-decoration: none;
+  justify-content: center;
+  align-items: center;
+  background: var(--secondary-color);
+  color: var(--primary-color);
+  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  margin: 0 5px;
+  font-weight: 700;
+  line-height: 1em;
+  transition: all 0.3s ease-in-out;
+}
+
+.paginationList li.active a,
+.paginationList li a:hover {
+  background: var(--accent-color);
+  color: var(--white-color);
+}
+
+@media only screen and (max-width: 991px) {
+  .pageBlog {
+    padding: 50px 0;
+  }
+
+  .pagePagination {
+    margin-top: 10px;
+  }
+}

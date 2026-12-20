@@ -1,0 +1,373 @@
+.pageServiceSingle {
+  padding: 100px 0;
+}
+
+.pageSingleSidebar {
+  position: sticky;
+  top: 20px;
+  margin-right: 20px;
+}
+
+.categoryList {
+  background: var(--secondary-color);
+  border-radius: 20px;
+  margin-bottom: 60px;
+  overflow: hidden;
+}
+
+.categoryList h3 {
+  font-size: 22px;
+  color: var(--white-color);
+  text-transform: uppercase;
+  background: var(--primary-color);
+  padding: 20px 30px;
+}
+
+.categoryList ul {
+  list-style: none;
+  margin: 0;
+  padding: 30px;
+}
+
+.categoryList ul li {
+  border-bottom: 1px solid var(--divider-color);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.categoryList ul li:last-child {
+  margin: 0;
+  padding: 0;
+  border-bottom: none;
+}
+
+.categoryList ul li a {
+  position: relative;
+  display: block;
+  line-height: 1.4em;
+  text-transform: capitalize;
+  color: var(--text-color);
+  padding-right: 30px;
+  transition: all 0.4s ease-in-out;
+}
+
+.categoryList ul li:hover a,
+.categoryList ul li a.activeLink {
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.categoryList ul li a::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: url("/images/arrow-text.svg") no-repeat center center;
+  background-size: cover;
+  width: 22px;
+  height: 22px;
+  transition: all 0.4s ease-in-out;
+}
+
+.categoryList ul li a:hover::before {
+  transform: translateY(-50%) rotate(45deg);
+  filter: brightness(0) invert(0);
+}
+
+.sidebarCtaBox {
+  position: relative;
+}
+
+.sidebarCtaImage {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.sidebarCtaImage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    179.96deg,
+    rgba(72, 30, 11, 0) 50.09%,
+    rgba(72, 30, 11, 0.9) 99.23%
+  );
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.sidebarCtaImage figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1.22;
+  object-fit: cover;
+  transition: all 0.4s ease-in-out;
+}
+
+.sidebarCtaBox:hover .sidebarCtaImage figure img {
+  transform: scale(1.05);
+}
+
+.sidebarCtaItem {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  z-index: 2;
+}
+
+.sidebarCtaItem .iconBox {
+  margin-right: 20px;
+  flex-shrink: 0;
+}
+
+.sidebarCtaItem .iconBox img {
+  max-width: 40px;
+  height: auto;
+}
+
+.sidebarCtaContent h3 {
+  font-size: 22px;
+  text-transform: capitalize;
+  color: var(--white-color);
+  margin-bottom: 15px;
+}
+
+.sidebarCtaContent p {
+  color: var(--white-color);
+  margin-bottom: 5px;
+}
+
+.sidebarCtaContent p:last-child {
+  margin-bottom: 0;
+}
+
+.pageSingleImage {
+  margin-bottom: 40px;
+}
+
+.pageSingleImage figure {
+  display: block;
+  border-radius: 30px;
+}
+
+.pageSingleImage img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 0.598;
+  object-fit: cover;
+  border-radius: 30px;
+}
+
+.serviceEntry {
+  margin-bottom: 60px;
+}
+
+.serviceEntry p {
+  margin-bottom: 20px;
+}
+
+.serviceEntry p:last-child {
+  margin-bottom: 0;
+}
+
+.serviceEntry h2 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.serviceEnhanceBox,
+.serviceAchieveBox {
+  margin-top: 40px;
+}
+
+.serviceEnhanceItemList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.serviceEnhanceItem {
+  width: calc(33.33% - 20px);
+  border: 1px solid var(--divider-color);
+  border-radius: 30px;
+  padding: 20px;
+}
+
+.serviceEnhanceItem .iconBox {
+  position: relative;
+  background: var(--primary-color);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 35px;
+}
+
+.serviceEnhanceItem .iconBox::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  transform: scale(0);
+  transition: all 0.4s ease-in-out;
+}
+
+.serviceEnhanceItem:hover .iconBox::before {
+  transform: scale(1);
+}
+
+.serviceEnhanceItem .iconBox img {
+  position: relative;
+  max-width: 34px;
+  height: auto;
+  z-index: 1;
+}
+
+.serviceEnhanceItemContent h3 {
+  font-size: 22px;
+  text-transform: capitalize;
+  margin-bottom: 10px;
+}
+
+.serviceEntryVideoImage {
+  position: relative;
+  height: auto;
+  margin: 40px 0;
+}
+
+.serviceEntryImage figure {
+  display: block;
+  border-radius: 30px;
+}
+
+.serviceEntryImage figure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--primary-color);
+  opacity: 0.4;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.serviceEntryImage img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 0.457;
+  object-fit: cover;
+  border-radius: 30px;
+}
+
+.serviceAchieveList {
+  margin-top: 40px;
+}
+
+.howWorkStepItem {
+  position: relative;
+  display: flex;
+  margin-bottom: 40px;
+}
+
+.howWorkStepItem:last-child {
+  margin-bottom: 0;
+}
+
+.howWorkStepItem .iconBox {
+  position: relative;
+  background: var(--primary-color);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+  flex-shrink: 0;
+}
+
+.howWorkStepItem .iconBox::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  transform: scale(0);
+  transition: all 0.4s ease-in-out;
+}
+
+.howWorkStepItem:hover .iconBox::before {
+  transform: scale(1);
+}
+
+.howWorkStepItem .iconBox img {
+  position: relative;
+  max-width: 34px;
+  height: auto;
+  z-index: 1;
+}
+
+.howWorkStepContent h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.pageSingleFaqs {
+  margin-top: 40px;
+}
+
+.inlineInquiryBtn {
+  margin-top: 25px;
+}
+
+@media only screen and (max-width: 991px) {
+  .pageServiceSingle {
+    padding: 50px 0;
+  }
+
+  .pageSingleSidebar {
+    position: initial;
+    margin-right: 0;
+    margin-bottom: 40px;
+  }
+
+  .categoryList {
+    margin-bottom: 30px;
+  }
+
+  .serviceEntry h2 {
+    font-size: 38px;
+  }
+
+  .serviceEnhanceItem {
+    width: calc(50% - 15px);
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .categoryList ul {
+    padding: 20px;
+  }
+
+  .serviceEntry h2 {
+    font-size: 28px;
+  }
+
+  .serviceEnhanceItem {
+    width: 100%;
+  }
+
+  .howWorkStepItem {
+    flex-direction: column;
+    gap: 15px;
+  }
+}

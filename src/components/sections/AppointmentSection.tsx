@@ -1,0 +1,322 @@
+"use client";
+
+import Image from "next/image";
+import { FadeInUp } from "@/components/effects/FadeInUp";
+import { RevealText } from "@/components/effects/RevealText";
+import { useJsonForm } from "@/lib/hooks/useJsonForm";
+import { appointmentSchema, type AppointmentInput } from "@/lib/validations/forms";
+import styles from "./AppointmentSection.module.css";
+
+interface AppointmentSectionProps {
+  sourcePage?: string;
+}
+
+export function AppointmentSection({
+  sourcePage = "/",
+}: AppointmentSectionProps) {
+  const initialValues: AppointmentInput = {
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    preferredDate: "",
+    preferredTime: "",
+    treatment: "",
+    specialist: "dr-priya-kaushik",
+    sourcePage,
+  };
+
+  const {
+    values,
+    setField,
+    fieldErrors,
+    submitting,
+    statusMessage,
+    handleSubmit,
+  } = useJsonForm<AppointmentInput>({
+    endpoint: "/api/appointments",
+    schema: appointmentSchema,
+    initialValues,
+  });
+
+  return (
+    <section className={styles.ourAppointment}>
+      <div className="container">
+        <div className="row align-items-center">
+          <div className="col-lg-6 order-lg-1 order-2">
+            <div className={styles.ourAppointmentImage}>
+              <figure>
+                <Image
+                  src="/images/doctor.png"
+                  alt="Skincare consultation"
+                  width={540}
+                  height={620}
+                />
+              </figure>
+            </div>
+          </div>
+
+          <div className="col-lg-6 order-lg-2 order-1">
+            <div className={styles.appointmentForm}>
+              <div className={`section-title ${styles.sectionIntro}`}>
+                <FadeInUp>
+                  <h3>Book Your Visit</h3>
+                </FadeInUp>
+                <RevealText
+                  text="Your Journey to Radiant Skin Starts Here"
+                  as="h2"
+                />
+                <p>
+                  Schedule a personalized consultation with our skincare experts
+                  and discover the right treatment for your skin.
+                </p>
+              </div>
+
+              <FadeInUp delay={0.2}>
+                <form onSubmit={handleSubmit} noValidate>
+                  <div className="row">
+                    <div className="form-group col-md-6 mb-4">
+                      <label htmlFor="appt-fname" className={styles.srOnly}>
+                        First Name
+                      </label>
+                      <input
+                        id="appt-fname"
+                        type="text"
+                        name="firstName"
+                        className={styles.formControl}
+                        placeholder="First Name"
+                        autoComplete="given-name"
+                        value={values.firstName}
+                        onChange={(e) => setField("firstName", e.target.value)}
+                        required
+                      />
+                      {fieldErrors.firstName && (
+                        <div className="help-block with-errors">
+                          {fieldErrors.firstName}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="form-group col-md-6 mb-4">
+                      <label htmlFor="appt-lname" className={styles.srOnly}>
+                        Last Name
+                      </label>
+                      <input
+                        id="appt-lname"
+                        type="text"
+                        name="lastName"
+                        className={styles.formControl}
+                        placeholder="Last Name"
+                        autoComplete="family-name"
+                        value={values.lastName}
+                        onChange={(e) => setField("lastName", e.target.value)}
+                        required
+                      />
+                      {fieldErrors.lastName && (
+                        <div className="help-block with-errors">
+                          {fieldErrors.lastName}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="form-group col-md-6 mb-4">
+                      <label htmlFor="appt-email" className={styles.srOnly}>
+                        Email Address
+                      </label>
+                      <input
+                        id="appt-email"
+                        type="email"
+                        name="email"
+                        className={styles.formControl}
+                        placeholder="Email Address"
+                        autoComplete="email"
+                        value={values.email}
+                        onChange={(e) => setField("email", e.target.value)}
+                        required
+                      />
+                      {fieldErrors.email && (
+                        <div className="help-block with-errors">
+                          {fieldErrors.email}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="form-group col-md-6 mb-4">
+                      <label htmlFor="appt-phone" className={styles.srOnly}>
+                        Phone Number
+                      </label>
+                      <input
+                        id="appt-phone"
+                        type="tel"
+                        name="phone"
+                        className={styles.formControl}
+                        placeholder="Phone Number"
+                        autoComplete="tel"
+                        value={values.phone}
+                        onChange={(e) => setField("phone", e.target.value)}
+                        required
+                      />
+                      {fieldErrors.phone && (
+                        <div className="help-block with-errors">
+                          {fieldErrors.phone}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="form-group col-md-6 mb-4">
+                      <label htmlFor="appt-date" className={styles.srOnly}>
+                        Preferred Appointment Date
+                      </label>
+                      <input
+                        id="appt-date"
+                        type="date"
+                        name="preferredDate"
+                        className={styles.formControl}
+                        aria-label="Preferred appointment date"
+                        value={values.preferredDate}
+                        onChange={(e) =>
+                          setField("preferredDate", e.target.value)
+                        }
+                        required
+                      />
+                      {fieldErrors.preferredDate && (
+                        <div className="help-block with-errors">
+                          {fieldErrors.preferredDate}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="form-group col-md-6 mb-4">
+                      <label htmlFor="appt-time" className={styles.srOnly}>
+                        Preferred Time Slot
+                      </label>
+                      <select
+                        id="appt-time"
+                        name="preferredTime"
+                        className={`${styles.formControl} ${styles.formSelect}`}
+                        value={values.preferredTime ?? ""}
+                        onChange={(e) =>
+                          setField("preferredTime", e.target.value)
+                        }
+                      >
+                        <option value="">Preferred Time Slot (Optional)</option>
+                        <option value="10:00 AM - 12:00 PM">
+                          10:00 AM – 12:00 PM
+                        </option>
+                        <option value="12:00 PM - 02:00 PM">
+                          12:00 PM – 02:00 PM
+                        </option>
+                        <option value="02:00 PM - 04:00 PM">
+                          02:00 PM – 04:00 PM
+                        </option>
+                        <option value="04:00 PM - 07:00 PM">
+                          04:00 PM – 07:00 PM
+                        </option>
+                      </select>
+                    </div>
+
+                    <div className="form-group col-md-6 mb-4">
+                      <label htmlFor="appt-treatment" className={styles.srOnly}>
+                        Select Treatment
+                      </label>
+                      <select
+                        id="appt-treatment"
+                        name="treatment"
+                        className={`${styles.formControl} ${styles.formSelect}`}
+                        value={values.treatment}
+                        onChange={(e) => setField("treatment", e.target.value)}
+                        required
+                      >
+                        <option value="" disabled>
+                          Select Treatment
+                        </option>
+                        <option value="skin-consultation">
+                          Skin Consultation
+                        </option>
+                        <option value="hydra-facial">HydraFacial</option>
+                        <option value="chemical-peel">Chemical Peel</option>
+                        <option value="acne-treatment">Acne Treatment</option>
+                        <option value="anti-aging">Anti-Aging Treatment</option>
+                        <option value="skin-rejuvenation">
+                          Skin Rejuvenation
+                        </option>
+                        <option value="laser-treatment">Laser Treatment</option>
+                        <option value="other">Other Treatment</option>
+                      </select>
+                      {fieldErrors.treatment && (
+                        <div className="help-block with-errors">
+                          {fieldErrors.treatment}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="form-group col-md-6 mb-4">
+                      <label htmlFor="appt-doctor" className={styles.srOnly}>
+                        Choose Your Specialist
+                      </label>
+                      <select
+                        id="appt-doctor"
+                        name="specialist"
+                        className={`${styles.formControl} ${styles.formSelect}`}
+                        value={values.specialist}
+                        onChange={(e) => setField("specialist", e.target.value)}
+                        required
+                      >
+                        <option value="" disabled>
+                          Choose Your Specialist
+                        </option>
+                        <option value="dr-priya-kaushik">
+                          Dr. Priya Kaushik (MD Dermatologist)
+                        </option>
+                        <option value="no-preference">
+                          Any Available Specialist
+                        </option>
+                      </select>
+                      {fieldErrors.specialist && (
+                        <div className="help-block with-errors">
+                          {fieldErrors.specialist}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="col-lg-12 mb-3">
+                      <p style={{ fontSize: "12px", opacity: 0.85, margin: 0 }}>
+                        Your preferred slot is subject to approval. Our clinic
+                        team will call you to confirm your exact date and time.
+                      </p>
+                    </div>
+
+                    <div className="col-lg-12">
+                      <div className={styles.submitWrap}>
+                        <button
+                          type="submit"
+                          className={styles.submitBtn}
+                          disabled={submitting}
+                        >
+                          {submitting ? "Booking..." : "Book My Appointment"}
+                        </button>
+
+                        {statusMessage && (
+                          <div
+                            role="status"
+                            className={`${styles.statusAlert} ${
+                              statusMessage.type === "success"
+                                ? styles.statusSuccess
+                                : styles.statusError
+                            }`}
+                          >
+                            {statusMessage.text}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </FadeInUp>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
