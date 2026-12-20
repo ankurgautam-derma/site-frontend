@@ -62,17 +62,6 @@ export function useJsonForm<TInput extends Record<string, string>>({
         }
       }
       setFieldErrors(nextErrors);
-      if (typeof window !== "undefined") {
-        const w = window as Window & {
-          gtag?: (...args: unknown[]) => void;
-        };
-        if (typeof w.gtag === "function") {
-          w.gtag("event", "conversion", {
-            send_to: "AW-18591207420/y4J0CPTJy84dEPyf_aBF",
-          });
-        }
-      }
-
       setStatusMessage({
         type: "error",
         text: "Please check the highlighted fields and try again.",
@@ -105,18 +94,7 @@ export function useJsonForm<TInput extends Record<string, string>>({
           }
           setFieldErrors(serverErrors);
         }
-        if (typeof window !== "undefined") {
-        const w = window as Window & {
-          gtag?: (...args: unknown[]) => void;
-        };
-        if (typeof w.gtag === "function") {
-          w.gtag("event", "conversion", {
-            send_to: "AW-18591207420/y4J0CPTJy84dEPyf_aBF",
-          });
-        }
-      }
-
-      setStatusMessage({
+        setStatusMessage({
           type: "error",
           text:
             data.message ||
@@ -146,17 +124,6 @@ export function useJsonForm<TInput extends Record<string, string>>({
         setValues(initialValues);
       }
     } catch {
-      if (typeof window !== "undefined") {
-        const w = window as Window & {
-          gtag?: (...args: unknown[]) => void;
-        };
-        if (typeof w.gtag === "function") {
-          w.gtag("event", "conversion", {
-            send_to: "AW-18591207420/y4J0CPTJy84dEPyf_aBF",
-          });
-        }
-      }
-
       setStatusMessage({
         type: "error",
         text: "Network error while submitting the form. Please try again.",
