@@ -36,8 +36,8 @@ export const metadata: Metadata = {
   description:
     "Best dermatologist in Paschim Vihar, Delhi. Dr. Priya Kaushik offers clinical dermatology, hair transplant, anti-aging, laser & cosmetic treatments at DermaTrust Clinic.",
   icons: {
-    icon: "/images/logo.jpeg",
-    shortcut: "/images/logo.jpeg",
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
   },
   openGraph: {
     type: "website",
