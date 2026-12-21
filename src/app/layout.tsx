@@ -91,6 +91,10 @@ export default function RootLayout({
       <head>
         <script
           async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5X2GDXBB"
+        />
+        <script
+          async
           src="https://www.googletagmanager.com/gtag/js?id=AW-18591207420"
         />
         <script
