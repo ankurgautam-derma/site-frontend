@@ -106,11 +106,15 @@ export function useJsonForm<TInput extends Record<string, string>>({
       if (typeof window !== "undefined") {
         const w = window as Window & {
           gtag?: (...args: unknown[]) => void;
+          gtag_report_conversion?: (url?: string) => boolean;
         };
         if (typeof w.gtag === "function") {
           w.gtag("event", "conversion", {
             send_to: "AW-18591207420/y4J0CPTJy84dEPyf_aBF",
           });
+        }
+        if (typeof w.gtag_report_conversion === "function") {
+          w.gtag_report_conversion();
         }
       }
 
