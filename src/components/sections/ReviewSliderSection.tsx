@@ -11,6 +11,8 @@ function computePerView(width: number): number {
 }
 
 export function ReviewSliderSection() {
+  const googleReviewsEmbedUrl =
+    process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_EMBED_URL?.trim() || "";
   const [index, setIndex] = useState(0);
   const [perView, setPerView] = useState(3);
   const startXRef = useRef(0);
@@ -20,6 +22,7 @@ export function ReviewSliderSection() {
   const clampedIndex = Math.min(index, maxIndex);
 
   useEffect(() => {
+    if (totalSlides === 0 || googleReviewsEmbedUrl) return;
     let timer: ReturnType<typeof setTimeout> | null = null;
 
     const handleResize = () => {
@@ -40,7 +43,66 @@ export function ReviewSliderSection() {
       if (timer) clearTimeout(timer);
       window.removeEventListener("resize", debouncedResize);
     };
-  }, [totalSlides]);
+  }, [totalSlides, googleReviewsEmbedUrl]);
+
+  if (googleReviewsEmbedUrl) {
+    return (
+      <section className={styles.reviewSliderSection}>
+        <div className={styles.reviewWrap}>
+          <div className={styles.reviewHeading}>
+            <span className={styles.reviewEyebrow}>GOOGLE REVIEWS</span>
+            <h2>
+              Verified Patient Experiences,
+              <br />
+              <span>Our Pride.</span>
+            </h2>
+            <p>Genuine reviews from our Google Business Profile.</p>
+          </div>
+          <div style={{ width: "100%", minHeight: "360px" }}>
+            <iframe
+              src={googleReviewsEmbedUrl}
+              title="DermaTrust Clinic Google Reviews"
+              width="100%"
+              height="420"
+              style={{ border: 0, borderRadius: "16px" }}
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (totalSlides === 0) {
+    return (
+      <section className={styles.reviewSliderSection}>
+        <div className={styles.reviewWrap}>
+          <div className={styles.reviewHeading}>
+            <span className={styles.reviewEyebrow}>GOOGLE REVIEWS</span>
+            <h2>
+              Verified Patient Stories,
+              <br />
+              <span>On Google.</span>
+            </h2>
+            <p>
+              Read genuine patient feedback and ratings for DermaTrust Skin &amp;
+              Hair Clinic directly on our Google Business Profile.
+            </p>
+            <div style={{ marginTop: "24px" }}>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=DermaTrust+Skin+%26+Hair+Clinic+Paschim+Vihar+New+Delhi"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-default"
+              >
+                <span>View Google Reviews ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     startXRef.current = e.touches[0]?.clientX ?? 0;

@@ -97,9 +97,10 @@
 .priyaResultPhoto img {
   display: block;
   width: 100%;
-  height: auto;
-  object-fit: cover;
+  height: 320px;
+  object-fit: contain;
   object-position: center;
+  background: #f5ebe6;
   transition: transform 0.55s ease;
 }
 

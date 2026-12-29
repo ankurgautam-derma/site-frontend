@@ -124,6 +124,16 @@ export function Footer() {
                 </a>
               </div>
             </div>
+
+            <div className={styles.contactItem}>
+              <span className={styles.contactIcon} aria-hidden="true">
+                ◷
+              </span>
+              <div>
+                <small>CLINIC HOURS</small>
+                <p>{SITE_INFO.clinicHours}</p>
+              </div>
+            </div>
           </div>
         </div>
 

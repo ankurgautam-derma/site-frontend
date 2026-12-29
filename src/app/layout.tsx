@@ -73,7 +73,7 @@ export default function RootLayout({
       postalCode: "110063",
       addressCountry: "IN",
     },
-    openingHours: ["Mo 10:00-19:00", "We-Su 10:00-19:00"],
+    openingHours: ["Mo 11:00-20:00", "We-Su 11:00-20:00"],
     sameAs: [SITE_INFO.facebookUrl, SITE_INFO.instagramClinicUrl],
     physician: {
       "@type": "Physician",

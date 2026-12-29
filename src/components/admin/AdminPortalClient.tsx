@@ -60,11 +60,42 @@ const STATUS_LABELS: Record<AppointmentStatus, string> = {
 };
 
 const TIME_SLOTS = [
-  "10:00 AM - 12:00 PM",
-  "12:00 PM - 02:00 PM",
-  "02:00 PM - 04:00 PM",
-  "04:00 PM - 07:00 PM",
+  "11:00 AM - 01:00 PM",
+  "01:00 PM - 03:00 PM",
+  "03:00 PM - 05:30 PM",
+  "05:30 PM - 08:00 PM",
 ];
+
+function formatDateIST(dateStr?: string): string {
+  if (!dateStr) return "Not specified";
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
+  const parsed = match
+    ? new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])))
+    : new Date(dateStr);
+  if (Number.isNaN(parsed.getTime())) return dateStr;
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  }).format(parsed);
+}
+
+function formatDateTimeIST(isoStr?: string): string {
+  if (!isoStr) return "Not available";
+  const parsed = new Date(isoStr);
+  if (Number.isNaN(parsed.getTime())) return isoStr;
+  const formatted = new Intl.DateTimeFormat("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "Asia/Kolkata",
+  }).format(parsed);
+  return `${formatted} IST`;
+}
 
 const TREATMENTS = [
   "skin-consultation",
@@ -146,7 +177,7 @@ export function AdminPortalClient({
     phone: "",
     email: "",
     preferredDate: "",
-    preferredTime: "10:00 AM - 12:00 PM",
+    preferredTime: "11:00 AM - 01:00 PM",
     treatment: "skin-consultation",
     specialist: "dr-priya-kaushik",
     status: "confirmed" as AppointmentStatus,
@@ -273,7 +304,7 @@ export function AdminPortalClient({
           phone: "",
           email: "",
           preferredDate: "",
-          preferredTime: "10:00 AM - 12:00 PM",
+          preferredTime: "11:00 AM - 01:00 PM",
           treatment: "skin-consultation",
           specialist: "dr-priya-kaushik",
           status: "confirmed",
@@ -538,11 +569,16 @@ export function AdminPortalClient({
                     </div>
                     <div className={styles.recordMeta}>
                       <span>
-                        <strong>Date:</strong> {appt.preferredDate}
+                        <strong>Preferred Date:</strong>{" "}
+                        {formatDateIST(appt.preferredDate)}
                       </span>
                       <span>
-                        <strong>Time:</strong>{" "}
+                        <strong>Preferred Time:</strong>{" "}
                         {appt.preferredTime || "To be confirmed on call"}
+                      </span>
+                      <span>
+                        <strong>Submitted:</strong>{" "}
+                        {formatDateTimeIST(appt.createdAt)}
                       </span>
                       <span>
                         <strong>Treatment:</strong> {appt.treatment}
@@ -608,6 +644,10 @@ export function AdminPortalClient({
                       <strong>Phone:</strong> {inq.phone}
                     </span>
                     <span>
+                      <strong>Submitted:</strong>{" "}
+                      {formatDateTimeIST(inq.createdAt)}
+                    </span>
+                    <span>
                       <strong>Page:</strong> {inq.treatmentPage}
                     </span>
                   </div>
@@ -660,6 +700,10 @@ export function AdminPortalClient({
                     </span>
                     <span>
                       <strong>Email:</strong> {msg.email}
+                    </span>
+                    <span>
+                      <strong>Submitted:</strong>{" "}
+                      {formatDateTimeIST(msg.createdAt)}
                     </span>
                   </div>
                   <div className={styles.recordNote}>{msg.message}</div>
@@ -737,6 +781,12 @@ export function AdminPortalClient({
                   }
                 >
                   <option value="">Not set yet</option>
+                  {editingAppt.preferredTime &&
+                    !TIME_SLOTS.includes(editingAppt.preferredTime) && (
+                      <option value={editingAppt.preferredTime}>
+                        {editingAppt.preferredTime}
+                      </option>
+                    )}
                   {TIME_SLOTS.map((slot) => (
                     <option key={slot} value={slot}>
                       {slot}

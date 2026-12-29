@@ -16,11 +16,13 @@ export function useJsonForm<TInput extends Record<string, string>>({
   schema,
   initialValues,
   resetOnSuccess = true,
+  formatSuccessMessage,
 }: {
   endpoint: string;
   schema: ZodType<TInput>;
   initialValues: TInput;
   resetOnSuccess?: boolean;
+  formatSuccessMessage?: (submitted: TInput, serverMessage?: string) => string;
 }) {
   const [values, setValues] = useState<TInput>(initialValues);
   const [fieldErrors, setFieldErrors] = useState<
@@ -120,9 +122,10 @@ export function useJsonForm<TInput extends Record<string, string>>({
 
       setStatusMessage({
         type: "success",
-        text:
-          data.message ||
-          "Thank you! Your request has been submitted successfully.",
+        text: formatSuccessMessage
+          ? formatSuccessMessage(parsed.data, data.message)
+          : data.message ||
+            "Thank you! Your request has been submitted successfully.",
       });
       if (resetOnSuccess) {
         setValues(initialValues);

@@ -31,28 +31,40 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
     alt: "Acne and acne marks dermatology treatment",
     author: "Dr. Priya Kaushik",
     date: "20 October 2026",
-    lastReviewed: "15 December 2026",
+    lastReviewed: "29 December 2026",
     excerpt:
-      "Understand the causes of acne and acne marks, dermatologist-guided treatments, and everyday skincare habits from DermaTrust Clinic.",
+      "Understand why acne and post-acne marks develop, how a dermatologist treats active breakouts and scarring, and which daily habits protect your skin barrier.",
     tags: ["Acne", "Acne Marks", "Skin Care", "Clinical Dermatology"],
     quote:
-      "Clearer skin starts with understanding your skin. With the right diagnosis, gentle skincare, and medical guidance, acne and acne marks can be managed safely.",
+      "Clearer skin starts with treating the root cause early. With accurate diagnosis, gentle daily care, and medical guidance, both active acne and lingering marks can be managed safely.",
     sections: [
       {
+        heading: "Why Acne & Post-Acne Marks Happen",
         paragraphs: [
-          "Acne is one of the most common skin concerns across teenagers and adults. Excess oil production, clogged pores, bacteria, and hormonal shifts can trigger recurring breakouts.",
-          "Picking or squeezing pimples increases inflammation and often leaves behind dark post-inflammatory marks or deeper scars that take longer to fade.",
+          "Acne develops when hair follicles become clogged with excess sebum (oil) and dead skin cells, creating an environment where acne-causing bacteria trigger inflammation. Hormonal fluctuations, stress, humid weather, and pore-clogging cosmetics can all worsen breakouts in teenagers and adults.",
+          "Once a pimple heals, Indian skin tones frequently retain flat brown or reddish patches known as post-inflammatory hyperpigmentation (PIH) or erythema. Picking, squeezing, or applying harsh home remedies pushes inflammation deeper and increases the risk of permanent indented acne scars.",
         ],
       },
       {
         heading: "Dermatologist-Guided Treatments",
         paragraphs: [
-          "Depending on whether you have active breakouts, dark spots, or pitted scars, a dermatologist may combine prescription topicals with in-clinic procedures.",
+          "Effective acne care addresses both active breakouts and existing marks without over-drying the skin barrier. At DermaTrust Clinic, treatment plans are tailored to your acne grade, skin sensitivity, and lifestyle.",
         ],
         bullets: [
-          "Targeted salicylic or mandelic chemical peels to unclog pores and fade marks",
-          "Medical-grade skincare routines tailored to oily or sensitive skin",
-          "Microneedling or laser resurfacing for stubborn acne scarring",
+          "Medical-grade topical retinoids, azelaic acid, or targeted antibacterial formulations to calm active breakouts",
+          "Controlled salicylic, mandelic, or glycolic chemical peels to decongest pores and fade dark acne marks",
+          "Microneedling, subcision, or laser resurfacing protocols for textural and pitted acne scars",
+        ],
+      },
+      {
+        heading: "Daily Habits That Support Recovery",
+        paragraphs: [
+          "Consistency with a simple, non-comedogenic routine prevents new breakouts while prescription treatments work.",
+        ],
+        bullets: [
+          "Use a gentle pH-balanced cleanser twice daily and avoid abrasive physical scrubs",
+          "Apply a lightweight, oil-free moisturiser and broad-spectrum SPF 50 every morning so acne marks do not darken",
+          "Consult a dermatologist early if breakouts are painful, cystic, or leaving marks",
         ],
       },
     ],
@@ -66,28 +78,36 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
     alt: "Myths and facts about aesthetic dermatology treatments",
     author: "Dr. Priya Kaushik",
     date: "14 October 2026",
-    lastReviewed: "15 December 2026",
+    lastReviewed: "29 December 2026",
     excerpt:
-      "Separate evidence-based dermatology from common skincare myths so you can choose safe, effective skin and hair treatments.",
+      "Separate evidence-based dermatology from common skincare myths so you can choose safe, effective skin and hair treatments with confidence.",
     tags: ["Skin Care", "Cosmetic Dermatology", "Patient Guide"],
     quote:
-      "Modern dermatology focuses on strengthening your natural skin barrier rather than harsh, one-size-fits-all shortcuts.",
+      "Modern dermatology focuses on strengthening your natural skin barrier and supporting long-term skin health—not harsh shortcuts or viral trends.",
     sections: [
       {
+        heading: "Why Skincare Myths Can Harm Your Skin",
         paragraphs: [
-          "Social media trends often promote home remedies like lemon juice, baking soda, or toothpaste on breakouts. These can burn or irritate Indian skin tones and worsen pigmentation.",
-          "Another common myth is that sunscreen is only needed outdoors on sunny days. UV rays and indoor visible light contribute to melasma and premature aging year-round.",
+          "Social media trends often recommend applying lemon juice, baking soda, raw garlic, or toothpaste directly onto breakouts and dark spots. These household ingredients have extreme pH levels or irritants that can cause chemical burns, contact dermatitis, and stubborn rebound pigmentation—especially on Indian skin tones.",
+          "Another widespread misconception is that sunscreen is only required on bright summer afternoons. Ultraviolet A (UVA) rays and visible light pass through clouds and windows year-round, quietly triggering melasma, uneven tanning, and premature fine lines.",
         ],
       },
       {
-        heading: "What Actually Works",
+        heading: "Common Dermatology Myths vs. Clinical Facts",
         paragraphs: [
-          "Consistent sun protection, a gentle cleanser, and dermatologist-prescribed active ingredients deliver far better long-term results than viral DIY hacks.",
+          "Understanding how medical dermatology actually works helps you make informed, safe choices for your skin and hair.",
         ],
         bullets: [
-          "Myth: Oily skin doesn't need moisturiser — Fact: Lightweight non-comedogenic hydration balances oil.",
-          "Myth: Laser hair reduction thins skin — Fact: Medical lasers target hair follicles safely.",
-          "Myth: Chemical peels peel off healthy skin — Fact: Controlled peels gently renew dull surface cells.",
+          "Myth: Oily or acne-prone skin should skip moisturiser — Fact: Skipping hydration forces oil glands to overcompensate; lightweight non-comedogenic gels keep the barrier balanced.",
+          "Myth: Laser hair reduction thins or damages skin — Fact: FDA-approved medical lasers selectively target hair follicle pigment while leaving surrounding skin intact.",
+          "Myth: Chemical peels strip away healthy skin — Fact: Dermatologist-calibrated peels gently accelerate surface cell turnover to improve dullness and uneven tone.",
+        ],
+      },
+      {
+        heading: "Choosing Safe, Evidence-Based Care",
+        paragraphs: [
+          "Before starting over-the-counter fairness creams or salon procedures, check whether the active ingredients suit your skin type. Unsupervised steroid creams, for example, can cause skin thinning, broken capillaries, and severe rebound redness.",
+          "A qualified dermatologist evaluates your skin under clinical lighting and recommends only tested products and procedures with realistic timelines.",
         ],
       },
     ],
@@ -101,28 +121,36 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
     alt: "First dermatology consultation at DermaTrust Clinic",
     author: "Dr. Priya Kaushik",
     date: "10 October 2026",
-    lastReviewed: "15 December 2026",
+    lastReviewed: "29 December 2026",
     excerpt:
-      "A step-by-step guide to your first visit with Dr. Priya Kaushik at DermaTrust Skin & Hair Clinic in Paschim Vihar.",
+      "A clear step-by-step guide to what happens during your first skin or hair consultation with Dr. Priya Kaushik at DermaTrust Clinic, Paschim Vihar.",
     tags: ["Consultation", "Skin Care", "Paschim Vihar"],
     quote:
-      "Every effective skin or hair plan begins with listening carefully to your history and examining the root cause.",
+      "Every effective skin or hair treatment plan begins with listening carefully to your history and diagnosing the underlying cause.",
     sections: [
       {
+        heading: "Step 1: Detailed Medical & Lifestyle History",
         paragraphs: [
-          "During your first visit at DermaTrust Clinic, Dr. Priya Kaushik reviews your medical history, current skincare or hair products, lifestyle, and specific concerns.",
-          "After a detailed skin or scalp examination, you receive a clear diagnosis and a practical plan covering home care, expected timelines, and optional in-clinic sessions.",
+          "During your first visit at DermaTrust Skin & Hair Clinic, Dr. Priya Kaushik begins by understanding when your concern started, how it behaves across seasons, and what treatments or home remedies you have already tried.",
+          "Factors such as sleep patterns, stress, diet, hormonal health, and sun exposure often play an important role in skin and hair conditions, so reviewing the full picture ensures nothing is missed.",
         ],
       },
       {
-        heading: "How to Prepare for Your Visit",
+        heading: "Step 2: Clinical Skin or Scalp Examination",
         paragraphs: [
-          "Bringing photos of your current products or past prescriptions helps avoid duplication and speeds up your assessment.",
+          "Next, your skin or scalp is examined closely under proper clinical illumination—and with dermoscopy or trichoscopy where needed—to identify the exact condition rather than guessing from surface symptoms.",
+          "You will receive a clear explanation of the diagnosis, why it is occurring, and what realistic improvement looks like over the coming weeks.",
+        ],
+      },
+      {
+        heading: "Step 3: Personalized Plan & How to Prepare",
+        paragraphs: [
+          "Before leaving, you receive a structured home-care prescription and, if helpful, optional in-clinic procedure recommendations aligned with your comfort and schedule.",
         ],
         bullets: [
-          "Arrive with a clean face if coming for a skin evaluation",
-          "List any allergies, medications, or recent treatments",
-          "Share your budget and schedule preferences so the plan fits your routine",
+          "Arrive with a clean face (without heavy makeup or foundation) if coming for a skin evaluation",
+          "Bring photos or names of your current cleansers, serums, medications, and past prescriptions",
+          "Share any upcoming events, allergies, or budget preferences so your plan fits your routine",
         ],
       },
     ],
@@ -136,28 +164,35 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
     alt: "Common skin concerns and dermatological treatments",
     author: "Dr. Priya Kaushik",
     date: "04 October 2026",
-    lastReviewed: "15 December 2026",
+    lastReviewed: "29 December 2026",
     excerpt:
-      "From melasma and pigmentation to eczema and fungal infections, learn how clinical dermatology treats everyday skin issues.",
+      "From melasma and pigmentation to eczema, allergies, and fungal infections, learn how clinical dermatology diagnoses and treats everyday skin conditions.",
     tags: ["Pigmentation", "Clinical Dermatology", "Skin Care"],
     quote:
-      "Treating pigmentation or rashes early with the right diagnosis prevents years of trial-and-error with over-the-counter creams.",
+      "Treating pigmentation or recurring rashes early with an accurate diagnosis prevents years of trial-and-error with over-the-counter creams.",
     sections: [
       {
+        heading: "Common Conditions Seen in Clinical Dermatology",
         paragraphs: [
-          "Melasma, uneven tanning, seborrheic dermatitis, and fungal infections are among the most frequent concerns seen in West Delhi.",
-          "Self-medicating with steroid-based fairness creams can thin the skin and trigger rebound redness. Medical supervision ensures safe, lasting improvement.",
+          "Pigmentation disorders like melasma and sun tanning, allergic rashes, eczema, and stubborn fungal infections are among the most common reasons patients visit a dermatologist in New Delhi.",
+          "Because many rashes and dark patches look similar on the surface, using leftover or pharmacist-suggested steroid-combination creams can temporarily mask redness while worsening the underlying infection or thinning the skin.",
         ],
       },
       {
-        heading: "Key Clinical Solutions",
+        heading: "Targeted Clinical Solutions",
         paragraphs: [
-          "Your treatment is customized to Indian skin types to minimize irritation and post-inflammatory darkening.",
+          "Each condition requires a distinct medical protocol tailored to Indian skin types to minimize irritation and post-inflammatory darkening.",
         ],
         bullets: [
-          "Melasma & Dark Spots: Broad-spectrum tinted sunscreen, depigmenting serums, and gentle peels",
-          "Eczema & Allergies: Patch testing, barrier-repair creams, and targeted anti-inflammatory care",
-          "Fungal & Scalp Infections: Accurate diagnosis and complete antifungal courses",
+          "Melasma & Dark Spots: Broad-spectrum tinted sunscreen (with iron oxides), non-steroidal depigmenting serums, and gentle peels or laser toning",
+          "Eczema & Skin Allergies: Trigger identification, ceramide-rich barrier repair, and short-term anti-inflammatory care",
+          "Fungal & Scalp Infections: Accurate clinical diagnosis and complete, uninterrupted antifungal courses to prevent recurrence",
+        ],
+      },
+      {
+        heading: "When to See a Dermatologist Promptly",
+        paragraphs: [
+          "Seek a clinical evaluation if a rash spreads rapidly, itches intensely, oozes, recurs after stopping a cream, or if a mole or pigmented patch changes in size, shape, or colour.",
         ],
       },
     ],
@@ -171,28 +206,35 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
     alt: "Hair and scalp care guide by dermatologist",
     author: "Dr. Priya Kaushik",
     date: "28 September 2026",
-    lastReviewed: "15 December 2026",
+    lastReviewed: "29 December 2026",
     excerpt:
-      "Learn what causes hair fall, thinning, and dandruff, and explore medical treatments like PRP, GFC, and hair transplantation.",
+      "Understand the real causes of hair fall, thinning, and dandruff, and explore medical treatments including PRP, GFC, and hair transplant evaluation.",
     tags: ["Hair Care", "Hair Fall", "Scalp Health"],
     quote:
-      "Healthy hair grows from a healthy scalp. Early evaluation helps preserve existing hair density before thinning progresses.",
+      "Healthy hair grows from a healthy scalp. Early evaluation helps preserve existing hair density before thinning becomes advanced.",
     sections: [
       {
+        heading: "Understanding Why Hair Fall Happens",
         paragraphs: [
-          "Hair fall can result from nutritional deficiencies (iron, vitamin D, B12), stress, thyroid imbalances, PCOS, or hereditary pattern hair loss.",
-          "A dermatological trichoscopy check identifies whether shedding is temporary or pattern-related so treatment targets the true cause.",
+          "Shedding 50 to 100 strands a day is part of the normal hair growth cycle, but noticeable widening of the hair part, excessive shedding on the pillow, or a receding hairline signals an underlying imbalance.",
+          "Common triggers include nutritional deficiencies (iron, ferritin, vitamin D, vitamin B12, protein), thyroid changes, PCOS, post-illness stress (telogen effluvium), seborrheic dandruff, and hereditary male or female pattern hair loss.",
         ],
       },
       {
-        heading: "Evidence-Based Hair Treatments",
+        heading: "Evidence-Based Hair & Scalp Treatments",
         paragraphs: [
-          "Depending on the stage of hair thinning, medical therapy may be paired with regenerative scalp procedures.",
+          "A dermatological trichoscopy check distinguishes temporary shedding from progressive follicle miniaturization so your treatment targets the true cause.",
         ],
         bullets: [
-          "Targeted nutritional & topical support to strengthen hair roots",
-          "PRP & GFC growth-factor therapy to stimulate dormant follicles",
-          "FUE hair transplant evaluation for advanced receding hairlines",
+          "Medical Scalp Therapy: Targeted nutritional supplementation, anti-dandruff scalp care, and clinically proven topical or oral therapies",
+          "PRP & GFC Growth-Factor Sessions: Autologous platelet or growth-factor concentrates to nourish weakened follicles and improve thickness",
+          "FUE Hair Transplant Evaluation: Surgical restoration planning when hairlines or crown areas have permanent follicle loss",
+        ],
+      },
+      {
+        heading: "Everyday Scalp Care Best Practices",
+        paragraphs: [
+          "Keep your scalp clean with a mild, sulfate-balanced shampoo suited to your scalp oiliness, avoid tight hairstyles that pull on the hairline, and minimize frequent high-heat styling or harsh chemical straightening.",
         ],
       },
     ],
@@ -206,28 +248,35 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
     alt: "Anti-aging skin care tips",
     author: "Dr. Priya Kaushik",
     date: "20 September 2026",
-    lastReviewed: "15 December 2026",
+    lastReviewed: "29 December 2026",
     excerpt:
-      "Practical daily habits and gentle dermatologist-approved treatments to soften fine lines, boost collagen, and protect skin elasticity.",
+      "Practical daily habits and gentle dermatologist-approved treatments to soften fine lines, support collagen, and maintain firm, even-toned skin.",
     tags: ["Anti-Aging", "Skin Care", "Cosmetic Dermatology"],
     quote:
-      "Aging gracefully is about preserving collagen, hydration, and even tone—never about looking overdone.",
+      "Aging gracefully is about preserving collagen, hydration, and even skin tone—never about looking artificial or overdone.",
     sections: [
       {
+        heading: "How Skin Ages Over Time",
         paragraphs: [
-          "Collagen naturally declines from our late twenties onward, accelerated by UV exposure, pollution, and dehydration.",
-          "Starting a simple routine with daily SPF 50, antioxidants, and doctor-guided retinoids makes a measurable difference over time.",
+          "From our mid-to-late twenties onward, natural collagen and elastin production gradually slows down, while hyaluronic acid levels in the skin decline. Cumulative UV exposure, urban pollution, smoking, and chronic dehydration speed up fine lines, dullness, and loss of firmness.",
+          "Consistent preventive care is far more effective—and gentler—than trying to reverse years of unprotected sun damage all at once.",
         ],
       },
       {
-        heading: "In-Clinic Rejuvenation Options",
+        heading: "Daily Anti-Aging Foundations",
         paragraphs: [
-          "Subtle, natural-looking treatments help refresh tired skin with minimal downtime.",
+          "A focused three-step routine delivers measurable long-term benefits without overwhelming your skin:",
         ],
         bullets: [
-          "Skin boosters and hydrating medi-facials for instant plumpness",
-          "Microneedling radiofrequency or laser toning for collagen renewal",
-          "Targeted wrinkle relaxers and dermal restoration where appropriate",
+          "Morning Protection: Gentle cleanser, antioxidant vitamin C serum, moisturiser, and broad-spectrum SPF 50",
+          "Evening Renewal: Dermatologist-guided retinoids or peptides to support cell turnover and collagen synthesis",
+          "Lifestyle Support: Adequate sleep, hydration, balanced protein intake, and avoiding harsh physical exfoliation",
+        ],
+      },
+      {
+        heading: "Subtle In-Clinic Rejuvenation Options",
+        paragraphs: [
+          "When home care needs extra support, minimally invasive dermatology procedures can refresh tired skin with minimal downtime—including hydrating skin boosters, medi-facials, microneedling radiofrequency, laser toning, and targeted wrinkle-relaxing treatments tailored to your facial anatomy.",
         ],
       },
     ],
@@ -241,28 +290,35 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
     alt: "Cosmetic dermatology treatments for skin rejuvenation",
     author: "Dr. Priya Kaushik",
     date: "12 September 2026",
-    lastReviewed: "15 December 2026",
+    lastReviewed: "29 December 2026",
     excerpt:
-      "Explore safe, dermatologist-performed cosmetic procedures including medi-facials, laser toning, and chemical peels.",
+      "Explore safe, dermatologist-performed cosmetic procedures including medi-facials, laser toning, and chemical peels for brighter, smoother skin.",
     tags: ["Cosmetic Dermatology", "Medi-Facials", "Laser Treatments"],
     quote:
-      "Medical-grade skin rejuvenation works best when tailored to your unique skin type and realistic comfort level.",
+      "Medical-grade skin rejuvenation works best when tailored to your unique skin type, sensitivity, and realistic comfort level.",
     sections: [
       {
+        heading: "Medical Rejuvenation vs. Salon Facials",
         paragraphs: [
-          "Unlike salon facials that only sit on the surface, dermatologist-supervised medi-facials and laser treatments use clinically tested protocols to brighten dull skin safely.",
-          "Each session is customized for wedding prep, acne-prone skin, or pigmentation control without harsh bleaching agents.",
+          "Unlike routine salon facials that rely on fragrance-heavy creams and steam—which can sometimes trigger breakouts or sensitivity—dermatologist-supervised cosmetic procedures use clinically tested, sterile protocols designed for measurable skin health.",
+          "Every session at DermaTrust Clinic is customized for dullness, uneven tone, open pores, pre-wedding prep, or acne-prone skin without harsh bleaching agents.",
         ],
       },
       {
         heading: "Popular Rejuvenation Treatments",
         paragraphs: [
-          "Most cosmetic dermatology sessions take 30 to 45 minutes with little to no recovery time.",
+          "Most cosmetic dermatology sessions take 30 to 45 minutes and require little to no recovery time, allowing you to return to your daily routine comfortably.",
         ],
         bullets: [
-          "Hydra Medi-Facial for deep pore cleansing and glow",
-          "Q-Switched Laser Toning for uneven tone and sun damage",
-          "Custom Chemical Peels for smoother texture and radiance",
+          "Hydra Medi-Facial: Multi-step vortex cleansing, gentle exfoliation, and antioxidant hydration for immediate radiance",
+          "Q-Switched Laser Toning: Targets stubborn sun tan, uneven pigmentation, and dullness safely on Indian skin",
+          "Customized Chemical Peels: Medical-grade AHA/BHA formulations for smoother texture, brighter tone, and pore refinement",
+        ],
+      },
+      {
+        heading: "Pre- & Post-Treatment Care",
+        paragraphs: [
+          "To get the best results from any rejuvenation session, pause active exfoliating scrubs for a few days beforehand, follow strict sunscreen use afterward, and let your dermatologist know if you have an upcoming event so timing can be planned safely.",
         ],
       },
     ],

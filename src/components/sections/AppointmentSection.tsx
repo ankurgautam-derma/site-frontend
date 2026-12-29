@@ -11,6 +11,20 @@ interface AppointmentSectionProps {
   sourcePage?: string;
 }
 
+function formatBookingDate(dateStr: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
+  const parsed = match
+    ? new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])))
+    : new Date(dateStr);
+  if (Number.isNaN(parsed.getTime())) return dateStr;
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  }).format(parsed);
+}
+
 export function AppointmentSection({
   sourcePage = "/",
 }: AppointmentSectionProps) {
@@ -37,6 +51,13 @@ export function AppointmentSection({
     endpoint: "/api/appointments",
     schema: appointmentSchema,
     initialValues,
+    formatSuccessMessage: (submitted) => {
+      const formattedDate = formatBookingDate(submitted.preferredDate);
+      const timeLabel = submitted.preferredTime
+        ? ` (${submitted.preferredTime})`
+        : " (Time to be confirmed on call)";
+      return `Appointment request received for ${formattedDate}${timeLabel}. Our team will call you shortly to confirm.`;
+    },
   });
 
   return (
@@ -200,17 +221,17 @@ export function AppointmentSection({
                         }
                       >
                         <option value="">Preferred Time Slot (Optional)</option>
-                        <option value="10:00 AM - 12:00 PM">
-                          10:00 AM – 12:00 PM
+                        <option value="11:00 AM - 01:00 PM">
+                          11:00 AM – 01:00 PM
                         </option>
-                        <option value="12:00 PM - 02:00 PM">
-                          12:00 PM – 02:00 PM
+                        <option value="01:00 PM - 03:00 PM">
+                          01:00 PM – 03:00 PM
                         </option>
-                        <option value="02:00 PM - 04:00 PM">
-                          02:00 PM – 04:00 PM
+                        <option value="03:00 PM - 05:30 PM">
+                          03:00 PM – 05:30 PM
                         </option>
-                        <option value="04:00 PM - 07:00 PM">
-                          04:00 PM – 07:00 PM
+                        <option value="05:30 PM - 08:00 PM">
+                          05:30 PM – 08:00 PM
                         </option>
                       </select>
                     </div>
@@ -281,8 +302,9 @@ export function AppointmentSection({
 
                     <div className="col-lg-12 mb-3">
                       <p style={{ fontSize: "12px", opacity: 0.85, margin: 0 }}>
-                        Your preferred slot is subject to approval. Our clinic
-                        team will call you to confirm your exact date and time.
+                        Clinic Hours: Mon, Wed–Sun: 11:00 AM – 8:00 PM (Tue:
+                        Closed). Your preferred slot is subject to approval and
+                        our team will call you to confirm.
                       </p>
                     </div>
 

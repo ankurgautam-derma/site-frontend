@@ -105,6 +105,9 @@ export function ContactFormAndMap() {
                       {SITE_INFO.addressMultiline[1]}
                     </p>
                     <p>
+                      <strong>Hours:</strong> {SITE_INFO.clinicHours}
+                    </p>
+                    <p>
                       <a
                         href={SITE_INFO.mapsDirectionsUrl}
                         target="_blank"
