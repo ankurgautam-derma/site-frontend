@@ -383,7 +383,7 @@
 }
 
 .quickLink {
-  padding: 8px 12px;
+  padding: 6px 10px;
   border-radius: 8px;
   border: 1px solid #d9cbc1;
   background: #ffffff;
@@ -391,6 +391,92 @@
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
+}
+
+.tableWrap {
+  background: #ffffff;
+  border: 1px solid #e6dad1;
+  border-radius: 14px;
+  overflow-x: auto;
+  box-shadow: 0 6px 24px rgba(72, 30, 11, 0.04);
+}
+
+.crmTable {
+  width: 100%;
+  min-width: 880px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.crmTable thead th {
+  background: #fcf4f1;
+  color: #481e0b;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  padding: 13px 14px;
+  border-bottom: 1px solid #e6dad1;
+  white-space: nowrap;
+}
+
+.crmTable tbody td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #f0e6df;
+  vertical-align: middle;
+  color: #2f1b12;
+}
+
+.crmTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.crmTable tbody tr:hover {
+  background: #fdf9f7;
+}
+
+.cellPrimary {
+  font-weight: 700;
+  color: #481e0b;
+}
+
+.cellSub {
+  font-size: 12px;
+  color: #6f5f57;
+  margin-top: 2px;
+}
+
+.cellNote {
+  max-width: 240px;
+  font-size: 12px;
+  color: #481e0b;
+  line-height: 1.45;
+}
+
+.tableActions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.tableSelect {
+  padding: 6px 10px;
+  border: 1px solid #d9cbc1;
+  border-radius: 8px;
+  font-size: 12px;
+  background: #ffffff;
+  color: #2f1b12;
+}
+
+.emptyCell {
+  text-align: center;
+  padding: 28px 16px !important;
+  color: #6f5f57;
+  font-size: 14px;
 }
 
 .modalBackdrop {

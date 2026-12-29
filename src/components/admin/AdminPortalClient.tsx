@@ -698,72 +698,89 @@ export function AdminPortalClient({
               ))}
             </div>
 
-            <div className={styles.listGrid}>
-              {filteredAppointments.map((appt) => (
-                <div key={appt._id} className={styles.recordCard}>
-                  <div className={styles.recordMain}>
-                    <div className={styles.recordTitleRow}>
-                      <span className={styles.recordName}>
-                        {appt.firstName} {appt.lastName}
-                      </span>
-                      <span className={`${styles.badge} ${badgeClass(appt.status)}`}>
-                        {STATUS_LABELS[appt.status] || appt.status}
-                      </span>
-                    </div>
-                    <div className={styles.recordMeta}>
-                      <span>
-                        <strong>Preferred Date:</strong>{" "}
-                        {formatDateIST(appt.preferredDate)}
-                      </span>
-                      <span>
-                        <strong>Preferred Time:</strong>{" "}
-                        {appt.preferredTime || "To be confirmed on call"}
-                      </span>
-                      <span>
-                        <strong>Submitted:</strong>{" "}
-                        {formatDateTimeIST(appt.createdAt)}
-                      </span>
-                      <span>
-                        <strong>Treatment:</strong> {appt.treatment}
-                      </span>
-                      <span>
-                        <strong>Phone:</strong> {appt.phone}
-                      </span>
-                    </div>
-                    {appt.salesNotes && (
-                      <div className={styles.recordNote}>
-                        <strong>Notes:</strong> {appt.salesNotes}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className={styles.recordActions}>
-                    <a href={`tel:${appt.phone}`} className={styles.quickLink}>
-                      Call
-                    </a>
-                    <a
-                      href={`https://wa.me/${cleanWhatsappPhone(appt.phone)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.quickLink}
-                    >
-                      WhatsApp
-                    </a>
-                    <button
-                      type="button"
-                      className={`${styles.actionBtn} ${styles.actionBtnPrimary}`}
-                      onClick={() => setEditingAppt(appt)}
-                    >
-                      Edit / Approve
-                    </button>
-                  </div>
-                </div>
-              ))}
-              {filteredAppointments.length === 0 && (
-                <div className={styles.recordCard}>
-                  No bookings match the current filter.
-                </div>
-              )}
+            <div className={styles.tableWrap}>
+              <table className={styles.crmTable}>
+                <thead>
+                  <tr>
+                    <th>Patient</th>
+                    <th>Contact</th>
+                    <th>Preferred Date &amp; Time</th>
+                    <th>Treatment</th>
+                    <th>Submitted (IST)</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredAppointments.map((appt) => (
+                    <tr key={appt._id}>
+                      <td>
+                        <div className={styles.cellPrimary}>
+                          {appt.firstName} {appt.lastName}
+                        </div>
+                        <div className={styles.cellSub}>
+                          {appt.createdBy === "admin" ? "Walk-in / Admin" : "Website"}
+                        </div>
+                      </td>
+                      <td>
+                        <div>{appt.phone}</div>
+                        <div className={styles.cellSub}>{appt.email}</div>
+                      </td>
+                      <td>
+                        <div className={styles.cellPrimary}>
+                          {formatDateIST(appt.preferredDate)}
+                        </div>
+                        <div className={styles.cellSub}>
+                          {appt.preferredTime || "To be confirmed on call"}
+                        </div>
+                      </td>
+                      <td>{appt.treatment}</td>
+                      <td>{formatDateTimeIST(appt.createdAt)}</td>
+                      <td>
+                        <span className={`${styles.badge} ${badgeClass(appt.status)}`}>
+                          {STATUS_LABELS[appt.status] || appt.status}
+                        </span>
+                      </td>
+                      <td>
+                        <div className={styles.cellNote}>
+                          {appt.salesNotes || "—"}
+                        </div>
+                      </td>
+                      <td>
+                        <div className={styles.tableActions}>
+                          <a href={`tel:${appt.phone}`} className={styles.quickLink}>
+                            Call
+                          </a>
+                          <a
+                            href={`https://wa.me/${cleanWhatsappPhone(appt.phone)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.quickLink}
+                          >
+                            WhatsApp
+                          </a>
+                          <button
+                            type="button"
+                            className={`${styles.actionBtn} ${styles.actionBtnPrimary}`}
+                            style={{ padding: "6px 10px", fontSize: "12px" }}
+                            onClick={() => setEditingAppt(appt)}
+                          >
+                            Edit / Approve
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                  {filteredAppointments.length === 0 && (
+                    <tr>
+                      <td colSpan={8} className={styles.emptyCell}>
+                        No bookings match the current filter.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
             </div>
           </>
         )}
@@ -790,224 +807,279 @@ export function AdminPortalClient({
               ))}
             </div>
 
-            <div className={styles.listGrid}>
-              {filteredMetaLeads.map((lead) => (
-                <div key={lead._id} className={styles.recordCard}>
-                  <div className={styles.recordMain}>
-                    <div className={styles.recordTitleRow}>
-                      <span className={styles.recordName}>{lead.fullName}</span>
-                      <span className={`${styles.badge} ${styles.badgeTreatment}`}>
-                        {lead.platform.toUpperCase()}
-                      </span>
-                      <span
-                        className={`${styles.badge} ${
-                          lead.status === "new"
-                            ? styles.badgePending
-                            : lead.status === "booked"
-                              ? styles.badgeConfirmed
-                              : styles.badgeCalled
-                        }`}
-                      >
-                        {lead.status}
-                      </span>
-                    </div>
-                    <div className={styles.recordMeta}>
-                      <span>
-                        <strong>Phone:</strong> {lead.phone || "Not provided"}
-                      </span>
-                      {lead.email && (
-                        <span>
-                          <strong>Email:</strong> {lead.email}
+            <div className={styles.tableWrap}>
+              <table className={styles.crmTable}>
+                <thead>
+                  <tr>
+                    <th>Lead Name</th>
+                    <th>Platform</th>
+                    <th>Contact</th>
+                    <th>Concern</th>
+                    <th>Campaign / Ad</th>
+                    <th>Received (IST)</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredMetaLeads.map((lead) => (
+                    <tr key={lead._id}>
+                      <td>
+                        <div className={styles.cellPrimary}>{lead.fullName}</div>
+                      </td>
+                      <td>
+                        <span className={`${styles.badge} ${styles.badgeTreatment}`}>
+                          {lead.platform.toUpperCase()}
                         </span>
-                      )}
-                      <span>
-                        <strong>Received:</strong>{" "}
-                        {formatDateTimeIST(lead.createdTime || lead.createdAt)}
-                      </span>
-                      {lead.concern && (
-                        <span>
-                          <strong>Concern:</strong> {lead.concern}
+                      </td>
+                      <td>
+                        <div>{lead.phone || "Not provided"}</div>
+                        {lead.email && (
+                          <div className={styles.cellSub}>{lead.email}</div>
+                        )}
+                      </td>
+                      <td>{lead.concern || "—"}</td>
+                      <td>
+                        <div>{lead.campaignName || "—"}</div>
+                        {lead.adName && (
+                          <div className={styles.cellSub}>{lead.adName}</div>
+                        )}
+                      </td>
+                      <td>{formatDateTimeIST(lead.createdTime || lead.createdAt)}</td>
+                      <td>
+                        <span
+                          className={`${styles.badge} ${
+                            lead.status === "new"
+                              ? styles.badgePending
+                              : lead.status === "booked"
+                                ? styles.badgeConfirmed
+                                : styles.badgeCalled
+                          }`}
+                        >
+                          {lead.status}
                         </span>
-                      )}
-                      {lead.campaignName && (
-                        <span>
-                          <strong>Campaign:</strong> {lead.campaignName}
-                        </span>
-                      )}
-                      {lead.adName && (
-                        <span>
-                          <strong>Ad:</strong> {lead.adName}
-                        </span>
-                      )}
-                    </div>
-                    {lead.salesNotes && (
-                      <div className={styles.recordNote}>
-                        <strong>Notes:</strong> {lead.salesNotes}
-                      </div>
-                    )}
-                  </div>
+                      </td>
+                      <td>
+                        <div className={styles.cellNote}>
+                          {lead.salesNotes || "—"}
+                        </div>
+                      </td>
+                      <td>
+                        <div className={styles.tableActions}>
+                          {lead.phone && (
+                            <>
+                              <a href={`tel:${lead.phone}`} className={styles.quickLink}>
+                                Call
+                              </a>
+                              <a
+                                href={`https://wa.me/${cleanWhatsappPhone(lead.phone)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.quickLink}
+                              >
+                                WhatsApp
+                              </a>
+                            </>
+                          )}
+                          <button
+                            type="button"
+                            className={`${styles.actionBtn} ${styles.actionBtnPrimary}`}
+                            style={{ padding: "6px 10px", fontSize: "12px" }}
+                            onClick={() => handleConvertMetaLead(lead)}
+                          >
+                            Book
+                          </button>
+                          <select
+                            className={styles.tableSelect}
+                            value={lead.status}
+                            onChange={(e) =>
+                              handleLeadStatus(
+                                "meta",
+                                lead._id,
+                                e.target.value as MetaLeadStatus
+                              )
+                            }
+                          >
+                            <option value="new">New</option>
+                            <option value="contacted">Contacted</option>
+                            <option value="booked">Booked</option>
+                            <option value="closed">Closed</option>
+                          </select>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                  {filteredMetaLeads.length === 0 && (
+                    <tr>
+                      <td colSpan={9} className={styles.emptyCell}>
+                        No Meta leads yet. Connect your Meta Lead Ads webhook to{" "}
+                        <code>/api/meta/webhook</code> or click &ldquo;+ Add Meta
+                        Lead&rdquo;.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
 
-                  <div className={styles.recordActions}>
-                    {lead.phone && (
-                      <>
-                        <a href={`tel:${lead.phone}`} className={styles.quickLink}>
+        {activeTab === "inquiries" && (
+          <div className={styles.tableWrap}>
+            <table className={styles.crmTable}>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Contact</th>
+                  <th>Concern</th>
+                  <th>Source Page</th>
+                  <th>Submitted (IST)</th>
+                  <th>Message</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {inquiries.map((inq) => (
+                  <tr key={inq._id}>
+                    <td>
+                      <div className={styles.cellPrimary}>{inq.fullName}</div>
+                    </td>
+                    <td>
+                      <div>{inq.phone}</div>
+                      <div className={styles.cellSub}>{inq.email}</div>
+                    </td>
+                    <td>{inq.concern}</td>
+                    <td>{inq.treatmentPage}</td>
+                    <td>{formatDateTimeIST(inq.createdAt)}</td>
+                    <td>
+                      <div className={styles.cellNote}>{inq.message || "—"}</div>
+                    </td>
+                    <td>
+                      <span className={`${styles.badge} ${styles.badgeCalled}`}>
+                        {inq.status}
+                      </span>
+                    </td>
+                    <td>
+                      <div className={styles.tableActions}>
+                        <a href={`tel:${inq.phone}`} className={styles.quickLink}>
                           Call
                         </a>
                         <a
-                          href={`https://wa.me/${cleanWhatsappPhone(lead.phone)}`}
+                          href={`https://wa.me/${cleanWhatsappPhone(inq.phone)}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className={styles.quickLink}
                         >
                           WhatsApp
                         </a>
-                      </>
-                    )}
-                    <button
-                      type="button"
-                      className={`${styles.actionBtn} ${styles.actionBtnPrimary}`}
-                      onClick={() => handleConvertMetaLead(lead)}
-                    >
-                      Book Appointment
-                    </button>
-                    <select
-                      className={styles.select}
-                      style={{ width: "auto" }}
-                      value={lead.status}
-                      onChange={(e) =>
-                        handleLeadStatus(
-                          "meta",
-                          lead._id,
-                          e.target.value as MetaLeadStatus
-                        )
-                      }
-                    >
-                      <option value="new">New</option>
-                      <option value="contacted">Contacted</option>
-                      <option value="booked">Booked</option>
-                      <option value="closed">Closed</option>
-                    </select>
-                  </div>
-                </div>
-              ))}
-              {filteredMetaLeads.length === 0 && (
-                <div className={styles.recordCard}>
-                  No Meta leads yet. Connect your Meta Lead Ads webhook to{" "}
-                  <code>/api/meta/webhook</code> or Zapier/Make to{" "}
-                  <code>/api/meta/leads</code>, or click &ldquo;+ Add Meta
-                  Lead&rdquo;.
-                </div>
-              )}
-            </div>
-          </>
-        )}
-
-        {activeTab === "inquiries" && (
-          <div className={styles.listGrid}>
-            {inquiries.map((inq) => (
-              <div key={inq._id} className={styles.recordCard}>
-                <div className={styles.recordMain}>
-                  <div className={styles.recordTitleRow}>
-                    <span className={styles.recordName}>{inq.fullName}</span>
-                    <span className={`${styles.badge} ${styles.badgeCalled}`}>
-                      {inq.status}
-                    </span>
-                  </div>
-                  <div className={styles.recordMeta}>
-                    <span>
-                      <strong>Concern:</strong> {inq.concern}
-                    </span>
-                    <span>
-                      <strong>Phone:</strong> {inq.phone}
-                    </span>
-                    <span>
-                      <strong>Submitted:</strong>{" "}
-                      {formatDateTimeIST(inq.createdAt)}
-                    </span>
-                    <span>
-                      <strong>Page:</strong> {inq.treatmentPage}
-                    </span>
-                  </div>
-                  {inq.message && (
-                    <div className={styles.recordNote}>{inq.message}</div>
-                  )}
-                </div>
-                <div className={styles.recordActions}>
-                  <a href={`tel:${inq.phone}`} className={styles.quickLink}>
-                    Call
-                  </a>
-                  <select
-                    className={styles.select}
-                    style={{ width: "auto" }}
-                    value={inq.status}
-                    onChange={(e) =>
-                      handleLeadStatus(
-                        "inquiry",
-                        inq._id,
-                        e.target.value as "new" | "contacted" | "closed"
-                      )
-                    }
-                  >
-                    <option value="new">New</option>
-                    <option value="contacted">Contacted</option>
-                    <option value="closed">Closed</option>
-                  </select>
-                </div>
-              </div>
-            ))}
+                        <select
+                          className={styles.tableSelect}
+                          value={inq.status}
+                          onChange={(e) =>
+                            handleLeadStatus(
+                              "inquiry",
+                              inq._id,
+                              e.target.value as "new" | "contacted" | "closed"
+                            )
+                          }
+                        >
+                          <option value="new">New</option>
+                          <option value="contacted">Contacted</option>
+                          <option value="closed">Closed</option>
+                        </select>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+                {inquiries.length === 0 && (
+                  <tr>
+                    <td colSpan={8} className={styles.emptyCell}>
+                      No treatment enquiries yet.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
           </div>
         )}
 
         {activeTab === "contacts" && (
-          <div className={styles.listGrid}>
-            {contacts.map((msg) => (
-              <div key={msg._id} className={styles.recordCard}>
-                <div className={styles.recordMain}>
-                  <div className={styles.recordTitleRow}>
-                    <span className={styles.recordName}>
-                      {msg.firstName} {msg.lastName}
-                    </span>
-                    <span className={`${styles.badge} ${styles.badgeCalled}`}>
-                      {msg.status}
-                    </span>
-                  </div>
-                  <div className={styles.recordMeta}>
-                    <span>
-                      <strong>Phone:</strong> {msg.phone}
-                    </span>
-                    <span>
-                      <strong>Email:</strong> {msg.email}
-                    </span>
-                    <span>
-                      <strong>Submitted:</strong>{" "}
-                      {formatDateTimeIST(msg.createdAt)}
-                    </span>
-                  </div>
-                  <div className={styles.recordNote}>{msg.message}</div>
-                </div>
-                <div className={styles.recordActions}>
-                  <a href={`tel:${msg.phone}`} className={styles.quickLink}>
-                    Call
-                  </a>
-                  <select
-                    className={styles.select}
-                    style={{ width: "auto" }}
-                    value={msg.status}
-                    onChange={(e) =>
-                      handleLeadStatus(
-                        "contact",
-                        msg._id,
-                        e.target.value as "new" | "contacted" | "closed"
-                      )
-                    }
-                  >
-                    <option value="new">New</option>
-                    <option value="contacted">Contacted</option>
-                    <option value="closed">Closed</option>
-                  </select>
-                </div>
-              </div>
-            ))}
+          <div className={styles.tableWrap}>
+            <table className={styles.crmTable}>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Contact</th>
+                  <th>Submitted (IST)</th>
+                  <th>Message</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {contacts.map((msg) => (
+                  <tr key={msg._id}>
+                    <td>
+                      <div className={styles.cellPrimary}>
+                        {msg.firstName} {msg.lastName}
+                      </div>
+                    </td>
+                    <td>
+                      <div>{msg.phone}</div>
+                      <div className={styles.cellSub}>{msg.email}</div>
+                    </td>
+                    <td>{formatDateTimeIST(msg.createdAt)}</td>
+                    <td>
+                      <div className={styles.cellNote}>{msg.message}</div>
+                    </td>
+                    <td>
+                      <span className={`${styles.badge} ${styles.badgeCalled}`}>
+                        {msg.status}
+                      </span>
+                    </td>
+                    <td>
+                      <div className={styles.tableActions}>
+                        <a href={`tel:${msg.phone}`} className={styles.quickLink}>
+                          Call
+                        </a>
+                        <a
+                          href={`https://wa.me/${cleanWhatsappPhone(msg.phone)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.quickLink}
+                        >
+                          WhatsApp
+                        </a>
+                        <select
+                          className={styles.tableSelect}
+                          value={msg.status}
+                          onChange={(e) =>
+                            handleLeadStatus(
+                              "contact",
+                              msg._id,
+                              e.target.value as "new" | "contacted" | "closed"
+                            )
+                          }
+                        >
+                          <option value="new">New</option>
+                          <option value="contacted">Contacted</option>
+                          <option value="closed">Closed</option>
+                        </select>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+                {contacts.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className={styles.emptyCell}>
+                      No contact messages yet.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
           </div>
         )}
       </div>
