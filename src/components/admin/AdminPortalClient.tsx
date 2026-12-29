@@ -50,6 +50,27 @@ interface ContactRecord {
   createdAt: string;
 }
 
+type MetaLeadPlatform = "facebook" | "instagram" | "meta";
+type MetaLeadStatus = "new" | "contacted" | "booked" | "closed";
+
+interface MetaLeadRecord {
+  _id: string;
+  leadgenId?: string;
+  platform: MetaLeadPlatform;
+  fullName: string;
+  phone: string;
+  email: string;
+  concern?: string;
+  campaignName?: string;
+  adName?: string;
+  formName?: string;
+  salesNotes?: string;
+  rawFields?: Record<string, string>;
+  status: MetaLeadStatus;
+  createdTime?: string;
+  createdAt: string;
+}
+
 const STATUS_LABELS: Record<AppointmentStatus, string> = {
   pending_approval: "Pending Approval",
   called: "Called / Follow-Up",
@@ -151,16 +172,20 @@ export function AdminPortalClient({
   const [appointments, setAppointments] = useState<AppointmentRecord[]>([]);
   const [inquiries, setInquiries] = useState<InquiryRecord[]>([]);
   const [contacts, setContacts] = useState<ContactRecord[]>([]);
+  const [metaLeads, setMetaLeads] = useState<MetaLeadRecord[]>([]);
   const [loadingCrm, setLoadingCrm] = useState(false);
   const [crmError, setCrmError] = useState("");
 
   // UI filters
   const [activeTab, setActiveTab] = useState<
-    "bookings" | "inquiries" | "contacts"
+    "bookings" | "meta" | "inquiries" | "contacts"
   >("bookings");
   const [statusFilter, setStatusFilter] = useState<"all" | AppointmentStatus>(
     "all"
   );
+  const [metaPlatformFilter, setMetaPlatformFilter] = useState<
+    "all" | MetaLeadPlatform
+  >("all");
   const [searchTerm, setSearchTerm] = useState("");
 
   // Modals
@@ -168,7 +193,20 @@ export function AdminPortalClient({
     null
   );
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [showMetaLeadModal, setShowMetaLeadModal] = useState(false);
+  const [convertingLeadId, setConvertingLeadId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+
+  const [newMetaLead, setNewMetaLead] = useState({
+    platform: "instagram" as MetaLeadPlatform,
+    fullName: "",
+    phone: "",
+    email: "",
+    concern: "",
+    campaignName: "",
+    adName: "",
+    salesNotes: "",
+  });
 
   // New booking form
   const [newBooking, setNewBooking] = useState({
@@ -210,6 +248,7 @@ export function AdminPortalClient({
       setAppointments(data.appointments || []);
       setInquiries(data.inquiries || []);
       setContacts(data.contacts || []);
+      setMetaLeads(data.metaLeads || []);
     } catch {
       setCrmError("Could not load records. Please check database connection.");
     } finally {
@@ -297,6 +336,14 @@ export function AdminPortalClient({
         body: JSON.stringify(newBooking),
       });
       if (res.ok) {
+        if (convertingLeadId) {
+          await fetch(`/api/admin/leads/meta/${convertingLeadId}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: "booked" }),
+          });
+          setConvertingLeadId(null);
+        }
         setShowCreateModal(false);
         setNewBooking({
           firstName: "",
@@ -317,10 +364,66 @@ export function AdminPortalClient({
     }
   };
 
+  const handleCreateMetaLead = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      const res = await fetch("/api/admin/meta-leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newMetaLead),
+      });
+      if (res.ok) {
+        setShowMetaLeadModal(false);
+        setNewMetaLead({
+          platform: "instagram",
+          fullName: "",
+          phone: "",
+          email: "",
+          concern: "",
+          campaignName: "",
+          adName: "",
+          salesNotes: "",
+        });
+        setActiveTab("meta");
+        await loadCrmData();
+      }
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleConvertMetaLead = (lead: MetaLeadRecord) => {
+    const parts = lead.fullName.trim().split(/\s+/);
+    const firstName = parts[0] || lead.fullName;
+    const lastName = parts.slice(1).join(" ") || "-";
+    const noteParts = [
+      `Meta Lead (${lead.platform})`,
+      lead.concern ? `Concern: ${lead.concern}` : "",
+      lead.campaignName ? `Campaign: ${lead.campaignName}` : "",
+      lead.salesNotes || "",
+    ].filter(Boolean);
+
+    setConvertingLeadId(lead._id);
+    setNewBooking({
+      firstName,
+      lastName,
+      phone: lead.phone || "",
+      email: lead.email || "",
+      preferredDate: "",
+      preferredTime: "11:00 AM - 01:00 PM",
+      treatment: "skin-consultation",
+      specialist: "dr-priya-kaushik",
+      status: "confirmed",
+      salesNotes: noteParts.join(" | "),
+    });
+    setShowCreateModal(true);
+  };
+
   const handleLeadStatus = async (
-    type: "inquiry" | "contact",
+    type: "inquiry" | "contact" | "meta",
     id: string,
-    status: "new" | "contacted" | "closed"
+    status: "new" | "contacted" | "booked" | "closed"
   ) => {
     await fetch(`/api/admin/leads/${type}/${id}`, {
       method: "PATCH",
@@ -338,11 +441,30 @@ export function AdminPortalClient({
     const confirmed = appointments.filter(
       (a) => a.status === "confirmed" || a.status === "in_treatment"
     ).length;
+    const newMeta = metaLeads.filter((m) => m.status === "new").length;
     const leads =
       inquiries.filter((i) => i.status === "new").length +
       contacts.filter((c) => c.status === "new").length;
-    return { pending, called, confirmed, leads };
-  }, [appointments, inquiries, contacts]);
+    return { pending, called, confirmed, newMeta, leads };
+  }, [appointments, inquiries, contacts, metaLeads]);
+
+  const filteredMetaLeads = useMemo(() => {
+    const q = searchTerm.trim().toLowerCase();
+    return metaLeads.filter((item) => {
+      if (metaPlatformFilter !== "all" && item.platform !== metaPlatformFilter) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        item.fullName.toLowerCase().includes(q) ||
+        item.phone.toLowerCase().includes(q) ||
+        item.email.toLowerCase().includes(q) ||
+        (item.concern || "").toLowerCase().includes(q) ||
+        (item.campaignName || "").toLowerCase().includes(q) ||
+        (item.adName || "").toLowerCase().includes(q)
+      );
+    });
+  }, [metaLeads, metaPlatformFilter, searchTerm]);
 
   const filteredAppointments = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
@@ -454,9 +576,19 @@ export function AdminPortalClient({
             <button
               type="button"
               className={`${styles.actionBtn} ${styles.actionBtnPrimary}`}
-              onClick={() => setShowCreateModal(true)}
+              onClick={() => {
+                setConvertingLeadId(null);
+                setShowCreateModal(true);
+              }}
             >
               + New Booking
+            </button>
+            <button
+              type="button"
+              className={styles.actionBtn}
+              onClick={() => setShowMetaLeadModal(true)}
+            >
+              + Add Meta Lead
             </button>
             <button
               type="button"
@@ -491,7 +623,11 @@ export function AdminPortalClient({
             <div className={styles.statValue}>{stats.confirmed}</div>
           </div>
           <div className={styles.statCard}>
-            <div className={styles.statLabel}>New Enquiries &amp; Messages</div>
+            <div className={styles.statLabel}>Meta Leads (New)</div>
+            <div className={styles.statValue}>{stats.newMeta}</div>
+          </div>
+          <div className={styles.statCard}>
+            <div className={styles.statLabel}>Website Enquiries</div>
             <div className={styles.statValue}>{stats.leads}</div>
           </div>
         </div>
@@ -504,6 +640,13 @@ export function AdminPortalClient({
               onClick={() => setActiveTab("bookings")}
             >
               Bookings ({appointments.length})
+            </button>
+            <button
+              type="button"
+              className={`${styles.tabBtn} ${activeTab === "meta" ? styles.tabBtnActive : ""}`}
+              onClick={() => setActiveTab("meta")}
+            >
+              Meta Leads ({metaLeads.length})
             </button>
             <button
               type="button"
@@ -619,6 +762,140 @@ export function AdminPortalClient({
               {filteredAppointments.length === 0 && (
                 <div className={styles.recordCard}>
                   No bookings match the current filter.
+                </div>
+              )}
+            </div>
+          </>
+        )}
+
+        {activeTab === "meta" && (
+          <>
+            <div className={styles.filterPills}>
+              {(
+                [
+                  ["all", "All Platforms"],
+                  ["instagram", "Instagram"],
+                  ["facebook", "Facebook"],
+                  ["meta", "Meta"],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={`${styles.pill} ${metaPlatformFilter === key ? styles.pillActive : ""}`}
+                  onClick={() => setMetaPlatformFilter(key)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className={styles.listGrid}>
+              {filteredMetaLeads.map((lead) => (
+                <div key={lead._id} className={styles.recordCard}>
+                  <div className={styles.recordMain}>
+                    <div className={styles.recordTitleRow}>
+                      <span className={styles.recordName}>{lead.fullName}</span>
+                      <span className={`${styles.badge} ${styles.badgeTreatment}`}>
+                        {lead.platform.toUpperCase()}
+                      </span>
+                      <span
+                        className={`${styles.badge} ${
+                          lead.status === "new"
+                            ? styles.badgePending
+                            : lead.status === "booked"
+                              ? styles.badgeConfirmed
+                              : styles.badgeCalled
+                        }`}
+                      >
+                        {lead.status}
+                      </span>
+                    </div>
+                    <div className={styles.recordMeta}>
+                      <span>
+                        <strong>Phone:</strong> {lead.phone || "Not provided"}
+                      </span>
+                      {lead.email && (
+                        <span>
+                          <strong>Email:</strong> {lead.email}
+                        </span>
+                      )}
+                      <span>
+                        <strong>Received:</strong>{" "}
+                        {formatDateTimeIST(lead.createdTime || lead.createdAt)}
+                      </span>
+                      {lead.concern && (
+                        <span>
+                          <strong>Concern:</strong> {lead.concern}
+                        </span>
+                      )}
+                      {lead.campaignName && (
+                        <span>
+                          <strong>Campaign:</strong> {lead.campaignName}
+                        </span>
+                      )}
+                      {lead.adName && (
+                        <span>
+                          <strong>Ad:</strong> {lead.adName}
+                        </span>
+                      )}
+                    </div>
+                    {lead.salesNotes && (
+                      <div className={styles.recordNote}>
+                        <strong>Notes:</strong> {lead.salesNotes}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className={styles.recordActions}>
+                    {lead.phone && (
+                      <>
+                        <a href={`tel:${lead.phone}`} className={styles.quickLink}>
+                          Call
+                        </a>
+                        <a
+                          href={`https://wa.me/${cleanWhatsappPhone(lead.phone)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.quickLink}
+                        >
+                          WhatsApp
+                        </a>
+                      </>
+                    )}
+                    <button
+                      type="button"
+                      className={`${styles.actionBtn} ${styles.actionBtnPrimary}`}
+                      onClick={() => handleConvertMetaLead(lead)}
+                    >
+                      Book Appointment
+                    </button>
+                    <select
+                      className={styles.select}
+                      style={{ width: "auto" }}
+                      value={lead.status}
+                      onChange={(e) =>
+                        handleLeadStatus(
+                          "meta",
+                          lead._id,
+                          e.target.value as MetaLeadStatus
+                        )
+                      }
+                    >
+                      <option value="new">New</option>
+                      <option value="contacted">Contacted</option>
+                      <option value="booked">Booked</option>
+                      <option value="closed">Closed</option>
+                    </select>
+                  </div>
+                </div>
+              ))}
+              {filteredMetaLeads.length === 0 && (
+                <div className={styles.recordCard}>
+                  No Meta leads yet. Connect your Meta Lead Ads webhook to{" "}
+                  <code>/api/meta/webhook</code> or Zapier/Make to{" "}
+                  <code>/api/meta/leads</code>, or click &ldquo;+ Add Meta
+                  Lead&rdquo;.
                 </div>
               )}
             </div>
@@ -1020,6 +1297,130 @@ export function AdminPortalClient({
               disabled={saving}
             >
               {saving ? "Creating..." : "Create Booking"}
+            </button>
+          </form>
+        </div>
+      )}
+
+      {showMetaLeadModal && (
+        <div className={styles.modalBackdrop}>
+          <form className={styles.modalCard} onSubmit={handleCreateMetaLead}>
+            <div className={styles.modalHeader}>
+              <h2>Add Meta / Instagram / Facebook Lead</h2>
+              <button
+                type="button"
+                className={styles.closeBtn}
+                onClick={() => setShowMetaLeadModal(false)}
+              >
+                ×
+              </button>
+            </div>
+
+            <div className={styles.twoCol}>
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Platform</label>
+                <select
+                  className={styles.select}
+                  value={newMetaLead.platform}
+                  onChange={(e) =>
+                    setNewMetaLead({
+                      ...newMetaLead,
+                      platform: e.target.value as MetaLeadPlatform,
+                    })
+                  }
+                >
+                  <option value="instagram">Instagram</option>
+                  <option value="facebook">Facebook</option>
+                  <option value="meta">Meta</option>
+                </select>
+              </div>
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Full Name</label>
+                <input
+                  type="text"
+                  className={styles.input}
+                  value={newMetaLead.fullName}
+                  onChange={(e) =>
+                    setNewMetaLead({ ...newMetaLead, fullName: e.target.value })
+                  }
+                  required
+                />
+              </div>
+            </div>
+
+            <div className={styles.twoCol}>
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Phone</label>
+                <input
+                  type="tel"
+                  className={styles.input}
+                  value={newMetaLead.phone}
+                  onChange={(e) =>
+                    setNewMetaLead({ ...newMetaLead, phone: e.target.value })
+                  }
+                  required
+                />
+              </div>
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Email (Optional)</label>
+                <input
+                  type="email"
+                  className={styles.input}
+                  value={newMetaLead.email}
+                  onChange={(e) =>
+                    setNewMetaLead({ ...newMetaLead, email: e.target.value })
+                  }
+                />
+              </div>
+            </div>
+
+            <div className={styles.twoCol}>
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Concern / Treatment</label>
+                <input
+                  type="text"
+                  className={styles.input}
+                  placeholder="e.g. Acne, Laser, Hair Fall"
+                  value={newMetaLead.concern}
+                  onChange={(e) =>
+                    setNewMetaLead({ ...newMetaLead, concern: e.target.value })
+                  }
+                />
+              </div>
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel}>Campaign Name</label>
+                <input
+                  type="text"
+                  className={styles.input}
+                  placeholder="Optional"
+                  value={newMetaLead.campaignName}
+                  onChange={(e) =>
+                    setNewMetaLead({
+                      ...newMetaLead,
+                      campaignName: e.target.value,
+                    })
+                  }
+                />
+              </div>
+            </div>
+
+            <div className={styles.fieldGroup}>
+              <label className={styles.fieldLabel}>Notes</label>
+              <textarea
+                className={styles.textarea}
+                value={newMetaLead.salesNotes}
+                onChange={(e) =>
+                  setNewMetaLead({ ...newMetaLead, salesNotes: e.target.value })
+                }
+              />
+            </div>
+
+            <button
+              type="submit"
+              className={styles.primaryBtn}
+              disabled={saving}
+            >
+              {saving ? "Saving..." : "Save Meta Lead"}
             </button>
           </form>
         </div>
